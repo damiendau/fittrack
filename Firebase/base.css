@@ -1,0 +1,77 @@
+/* ===== THÈMES — VARIABLES CSS =====
+   On définit ici toutes les couleurs comme des variables.
+   Le thème sombre est le défaut (dans :root).
+   Le thème clair surcharge ces variables quand body a la classe "theme-clair". */
+
+:root {
+    /* Fonds */
+    --bg-principal: #0f0f1a;
+    --bg-secondaire: #1a1a2e;
+    --bg-hover: rgba(233, 69, 96, 0.1);
+
+    /* Bordures */
+    --bordure: #2a2a4a;
+
+    /* Textes */
+    --texte: #e0e0e0;
+    --texte-secondaire: #b0b0c0;
+    --texte-discret: #888888;
+    --texte-muted: #666666;
+
+    /* Accent (le rouge FitTrack) */
+    --accent: #e94560;
+    --accent-hover: #c73650;
+
+    /* Legend */
+    --legend: #e08000;
+
+    /* Ombres */
+    --ombre: rgba(0, 0, 0, 0.3);
+    --ombre-forte: rgba(0, 0, 0, 0.5);
+    --ombre-accent: rgba(233, 69, 96, 0.4);
+}
+
+/* Thème clair — surcharge les variables */
+body.theme-clair {
+    --bg-principal: #f0f2f5;
+    --bg-secondaire: #ffffff;
+    --bg-hover: rgba(233, 69, 96, 0.08);
+    --bordure: #d0d0d0;
+    --texte: #2c2c2c;
+    --texte-secondaire: #555555;
+    --texte-discret: #777777;
+    --texte-muted: #999999;
+    --accent: #e94560;
+    --accent-hover: #c73650;
+    --legend: #c06800;
+    --ombre: rgba(0, 0, 0, 0.08);
+    --ombre-forte: rgba(0, 0, 0, 0.15);
+    --ombre-accent: rgba(233, 69, 96, 0.2);
+}
+
+/* ===== RESET DE BASE =====
+   Par défaut, chaque navigateur applique ses propres marges/espacements.
+   On remet tout à zéro pour partir sur une base propre. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* border-box = quand tu donnes une largeur à un élément,
+       les paddings et bordures sont INCLUS dedans.
+       Sans ça, un élément de 300px + 20px de padding ferait 340px. Galère. */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--texte);
+    line-height: 1.6;
+    /* Transition douce quand on change de thème */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Classe utilitaire pour cacher n'importe quel élément */
+.cache {
+    display: none !important;
+}
+

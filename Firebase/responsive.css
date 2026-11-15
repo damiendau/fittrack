@@ -1,0 +1,263 @@
+/* ===== RESPONSIVE DESIGN =====
+   Adapte l'interface aux petits écrans (smartphones, tablettes).
+   
+   Les media queries : des règles CSS conditionnelles.
+   @media (max-width: 768px) = "si l'écran fait 768px ou moins"
+   
+   768px = tablette portrait
+   480px = smartphone
+*/
+
+/* ===== TABLETTE ET MOBILE (< 768px) ===== */
+@media (max-width: 768px) {
+
+    /* --- Navigation ---
+       On passe d'une barre horizontale à un layout compact */
+    nav {
+        flex-direction: column;
+        padding: 10px 15px;
+        gap: 8px;
+    }
+
+    nav h1 {
+        position: static;      /* Plus de position absolute */
+        font-size: 1.2rem;
+        text-align: center;
+        margin: 0;
+    }
+
+    nav ul {
+        flex-wrap: wrap;       /* Les liens passent à la ligne si besoin */
+        justify-content: center;
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .nav-btn {
+        font-size: 0.75rem !important;
+        padding: 5px 8px !important;
+    }
+
+    .btn-theme {
+        padding: 5px 8px;
+        font-size: 0.9rem;
+    }
+
+    /* --- Sections ---
+       Réduire les marges/paddings */
+    section {
+        padding: 20px 15px !important;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+    }
+
+    /* --- Formulaires ---
+       Inputs en pleine largeur, empilés verticalement */
+    .suivi-inputs {
+        flex-direction: column;
+    }
+
+    .suivi-inputs label {
+        min-width: 100%;
+    }
+
+    fieldset {
+        padding: 12px !important;
+    }
+
+    /* --- Graphique IMC ---
+       Plus grand sur mobile pour être lisible */
+    .imc-barre-container {
+        margin: 15px 0;
+    }
+
+    .imc-barre {
+        height: 20px;          /* Plus épais */
+    }
+
+    .imc-labels {
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .imc-labels span {
+        font-size: 0.55rem;
+    }
+
+    /* --- Cartes résultats ---
+       Une seule colonne */
+    .resultat-carte {
+        padding: 12px;
+    }
+
+    .resultat-carte h4 {
+        font-size: 0.8rem;
+    }
+
+    .resultat-valeur {
+        font-size: 1.3rem !important;
+    }
+
+    /* --- Objectif ---
+       Cartes en colonne au lieu de grille */
+    .objectif-resume {
+        grid-template-columns: 1fr !important;
+    }
+
+    .objectif-carte {
+        padding: 12px !important;
+    }
+
+    /* --- Tableau de suivi ---
+       Masquer les colonnes moins essentielles pour éviter le scroll horizontal */
+    #tableau-suivi th:nth-child(5),   /* Obj. à date */
+    #tableau-suivi td:nth-child(5),
+    #tableau-suivi th:nth-child(7),   /* Obj. final */
+    #tableau-suivi td:nth-child(7),
+    #tableau-suivi th:nth-child(9),   /* Tour de taille */
+    #tableau-suivi td:nth-child(9),
+    #tableau-suivi th:nth-child(10),  /* % Masse grasse */
+    #tableau-suivi td:nth-child(10),
+    #tableau-suivi th:nth-child(12),  /* Kcal objectif */
+    #tableau-suivi td:nth-child(12) {
+        display: none;
+    }
+
+    #tableau-suivi th,
+    #tableau-suivi td {
+        padding: 8px 6px;
+        font-size: 0.75rem;
+    }
+
+    /* --- Navigation par mois --- */
+    .mois-navigation {
+        gap: 5px;
+    }
+
+    .mois-fleche {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+
+    #mois-titre {
+        font-size: 1rem;
+    }
+
+    /* --- Graphiques Chart.js --- */
+    .graphique-carte {
+        padding: 12px;
+    }
+
+    .graphique-wrapper {
+        height: 200px;         /* Plus compact sur mobile */
+    }
+
+    .graphique-controles {
+        gap: 5px;
+    }
+
+    .btn-vue {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    /* --- Panneau aliments ---
+       Plein écran sur mobile */
+    .panneau-aliments {
+        width: 100% !important;
+        right: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    /* --- Écran profils --- */
+    .profil-container {
+        padding: 20px 15px;
+    }
+
+    .profil-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .profil-item-actions {
+        justify-content: flex-end;
+        width: 100%;
+    }
+
+    /* --- Écran connexion --- */
+    .connexion-container {
+        padding: 20px 15px;
+    }
+
+    .btn-google {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* --- Bouton toggle kcal ---
+       Le bouton "Calculer mes kcal" sous le champ */
+    .kcal-input-group {
+        flex-direction: column;
+    }
+
+    .btn-calculer-kcal {
+        width: 100%;
+    }
+}
+
+
+/* ===== PETIT MOBILE (< 480px) ===== */
+@media (max-width: 480px) {
+
+    /* --- Nav encore plus compact --- */
+    nav h1 {
+        font-size: 1rem;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav a {
+        padding: 5px 6px;
+        font-size: 0.7rem;
+    }
+
+    /* --- Le tableau en mode ultra-compact ---
+       On garde Date, Poids, Moy. 7j, Tendance, Kcal ingérées, Diff. kcal.
+       La moyenne 7j et la tendance sont prioritaires sur les colonnes
+       d'objectif : ce sont elles qui servent à décider. */
+    #tableau-suivi th:nth-child(6),   /* Diff. à date */
+    #tableau-suivi td:nth-child(6),
+    #tableau-suivi th:nth-child(8),   /* Diff. final */
+    #tableau-suivi td:nth-child(8) {
+        display: none;
+    }
+
+    #tableau-suivi th,
+    #tableau-suivi td {
+        padding: 6px 4px;
+        font-size: 0.7rem;
+    }
+
+    /* --- Textes plus petits --- */
+    section h2 {
+        font-size: 1.2rem;
+    }
+
+    /* --- IMC labels invisibles, trop petits --- */
+    .imc-labels span {
+        font-size: 0.45rem;
+    }
+
+    /* --- Graphiques encore plus compacts --- */
+    .graphique-wrapper {
+        height: 170px;
+    }
+}

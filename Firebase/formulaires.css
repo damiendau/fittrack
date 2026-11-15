@@ -1,0 +1,162 @@
+/* ===== SECTIONS ===== */
+section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--bg-secondaire);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--ombre);
+    /* Transition douce au changement de thème */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+section h2 {
+    color: var(--accent);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+/* ===== FORMULAIRE ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+fieldset {
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+legend {
+    color: var(--legend);
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+label {
+    font-weight: 500;
+    color: var(--texte-secondaire);
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    color: var(--texte);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+input[type="radio"] {
+    accent-color: var(--accent);
+}
+
+/* ===== BOUTON SUBMIT ===== */
+button[type="submit"] {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--ombre-accent);
+}
+
+/* ===== SPORTS MULTI-SELECT ===== */
+.fieldset-info {
+    color: var(--texte-discret);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.sport-item {
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.sport-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--texte);
+}
+
+.sport-checkbox:hover {
+    background-color: var(--bordure);
+}
+
+/* Les détails (séances + kcal) sont CACHÉS par défaut */
+.sport-details {
+    max-height: 0;
+    opacity: 0;
+    padding: 0 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Quand le sport-item a la classe "actif", on montre les détails */
+.sport-item.actif .sport-details {
+    max-height: 200px;
+    opacity: 1;
+    padding: 10px 15px 15px;
+    border-top: 1px solid var(--bordure);
+}
+
+.sport-item.actif {
+    border-color: var(--accent);
+}
+
+.sport-details label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.sport-details input {
+    width: 100px;
+    padding: 8px 10px;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    color: var(--texte);
+    font-size: 0.9rem;
+}
+
+.sport-details input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+

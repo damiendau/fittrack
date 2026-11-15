@@ -1,0 +1,310 @@
+/* ===== ÉCRAN DE CONNEXION ===== */
+#ecran-connexion {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#ecran-connexion.cache {
+    display: none;
+}
+
+.connexion-container {
+    text-align: center;
+    padding: 40px;
+}
+
+.connexion-container p {
+    color: var(--texte-secondaire);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.btn-google {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-secondaire);
+    color: var(--texte);
+    border: 2px solid var(--bordure);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-google:hover {
+    border-color: var(--accent);
+    background-color: var(--bg-hover);
+}
+
+.connexion-erreur {
+    color: #e74c3c;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.btn-deconnexion {
+    color: var(--texte-secondaire) !important;
+    border-color: transparent !important;
+    font-size: 0.85rem !important;
+}
+
+.btn-deconnexion:hover {
+    color: #e74c3c !important;
+}
+
+/* ===== ÉCRAN SÉLECTION PROFIL ===== */
+#ecran-profil {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-principal);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#ecran-profil.cache {
+    display: none;
+}
+
+.profil-container {
+    background-color: var(--bg-secondaire);
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px var(--ombre-forte);
+    text-align: center;
+}
+
+.profil-logo {
+    color: var(--accent);
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.profil-container h2 {
+    color: var(--texte);
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+/* Liste des profils existants */
+#liste-profils {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.profil-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profil-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.profil-item-info {
+    text-align: left;
+}
+
+.profil-item-nom {
+    color: var(--texte);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.profil-item-details {
+    color: var(--texte-discret);
+    font-size: 0.8rem;
+    margin-top: 3px;
+}
+
+.profil-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-supprimer-profil {
+    background-color: transparent;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.btn-supprimer-profil:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-supprimer-donnees {
+    background-color: transparent;
+    border: 1px solid #f39c12;
+    color: #f39c12;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.btn-supprimer-donnees:hover {
+    background-color: #f39c12;
+    color: white;
+}
+
+/* Création de profil */
+.profil-creation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.profil-creation input {
+    flex: 1;
+    padding: 12px 15px;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    color: var(--texte);
+    font-size: 1rem;
+}
+
+.profil-creation input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#btn-creer-profil {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+#btn-creer-profil:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Actions globales */
+.profil-actions-globales {
+    padding-top: 15px;
+    border-top: 1px solid var(--bordure);
+}
+
+.btn-secondaire {
+    background-color: transparent;
+    color: var(--texte-secondaire);
+    border: 1px solid var(--bordure);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-secondaire:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Boutons dans la nav */
+.nav-btn {
+    background-color: transparent;
+    color: var(--texte);
+    border: 1px solid var(--bordure);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* Modal de confirmation */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-box {
+    background-color: var(--bg-secondaire);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-box p {
+    color: var(--texte);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.modal-box .modal-warning {
+    color: #e74c3c;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-btn-annuler {
+    background-color: transparent;
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-btn-annuler:hover {
+    border-color: var(--texte);
+}
+

@@ -1,0 +1,31 @@
+# --- Old versions and data exports (not part of the app) ---
+/V1/
+/v2 firebase/
+/Old/
+/temp old/
+/Export data/
+_backup-*/
+
+# --- Personal data ---
+# Real diet plan (weights, TDEE, notes). Deployed, never committed.
+# Public template: Firebase/plan-phases.exemple.js
+Firebase/plan-phases.js
+# JSON exports of profile data
+fittrack-backup-*.json
+*export*.json
+
+# --- Old text copies of source files ---
+*.js.txt
+suivi-tableau.txt
+_LISEZMOI.txt
+
+# --- Firebase / Node ---
+.firebase/
+firebase-debug*.log
+node_modules/
+
+# --- OS / editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

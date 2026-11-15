@@ -1,0 +1,1083 @@
+/* ===== SECTION ENTRAÎNEMENT ===== */
+/* Toutes les couleurs passent par les variables de base.css
+   → le thème clair/sombre fonctionne sans code supplémentaire. */
+
+#entrainement {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+/* --- Onglets --- */
+.entr-onglets {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--bordure);
+    flex-wrap: wrap;
+}
+
+.entr-onglet {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--texte-secondaire);
+    font-size: 1rem;
+    font-family: inherit;
+    padding: 0.7rem 1.1rem;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.entr-onglet:hover { color: var(--texte); }
+
+.entr-onglet.actif {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+/* --- Bandeau de contexte --- */
+.entr-bandeau {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.entr-bandeau-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texte-discret);
+    margin-bottom: 0.15rem;
+}
+
+.entr-bandeau strong { font-size: 1.1rem; }
+
+.entr-bandeau-note {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--texte-secondaire);
+}
+
+/* --- Blocs d'information --- */
+.entr-bloc {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.entr-bloc h3 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.entr-bloc p { color: var(--texte-secondaire); font-size: 0.94rem; }
+
+.entr-approche {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--bordure);
+    font-size: 0.88rem !important;
+    color: var(--texte-discret) !important;
+}
+
+.entr-regle {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+.entr-regle:last-child { border-bottom: none; padding-bottom: 0; }
+.entr-regle strong { display: block; margin-bottom: 0.2rem; color: var(--texte); }
+.entr-regle p { font-size: 0.9rem; }
+
+/* --- Journée du programme (accordéon) --- */
+.entr-jour {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+}
+
+.entr-jour-entete {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: none;
+    border: none;
+    color: var(--texte);
+    font-family: inherit;
+    text-align: left;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.entr-jour-entete:hover { background: var(--bg-hover); }
+
+.entr-jour-num {
+    flex: 0 0 auto;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.entr-jour-nom { flex: 1 1 auto; min-width: 0; }
+.entr-jour-nom strong { display: block; font-size: 1.02rem; }
+.entr-jour-nom em {
+    display: block;
+    font-style: normal;
+    font-size: 0.84rem;
+    color: var(--texte-discret);
+}
+
+.entr-jour-compte {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+    color: var(--texte-discret);
+    white-space: nowrap;
+}
+
+.entr-chevron {
+    flex: 0 0 auto;
+    color: var(--texte-discret);
+    transition: transform 0.25s ease;
+}
+.entr-jour.ouvert .entr-chevron { transform: rotate(180deg); }
+
+.entr-jour-contenu {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--bordure);
+}
+.entr-jour.ouvert .entr-jour-contenu { display: block; }
+
+/* --- Un exercice --- */
+.exo {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+.exo:last-child { border-bottom: none; padding-bottom: 0; }
+
+.exo-tete {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.exo-index {
+    flex: 0 0 auto;
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    border: 1px solid var(--bordure);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--texte-discret);
+}
+
+.exo-titre { flex: 1 1 auto; min-width: 0; }
+.exo-titre strong { display: block; }
+.exo-cible {
+    font-size: 0.8rem;
+    color: var(--texte-discret);
+}
+
+.exo-series {
+    flex: 0 0 auto;
+    background: var(--bg-hover);
+    color: var(--accent);
+    border-radius: 5px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.exo-cle {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--texte-secondaire);
+    line-height: 1.55;
+}
+
+.exo-cle-label {
+    color: var(--legend);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 0.25rem;
+}
+
+/* --- Schéma SVG --- */
+.exo-schema-wrap {
+    margin-top: 0.85rem;
+    background: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    padding: 0.5rem;
+    max-width: 340px;
+}
+
+.exo-schema {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--texte-secondaire); /* currentColor du bonhomme */
+}
+
+/* Légendes du schéma — rendues en HTML sous le SVG (et non dans le SVG,
+   où un <text> était tronqué par le viewBox de 200 de large). */
+.exo-schema-legendes {
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--bordure);
+}
+
+.exo-schema-legendes p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    margin-bottom: 0.3rem;
+}
+.exo-schema-legendes p:last-child { margin-bottom: 0; }
+
+.exo-schema-legendes span {
+    flex: 0 0 auto;
+    width: 16px; height: 16px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 0.12rem;
+}
+
+.sl-debut { color: var(--texte-discret); }
+.sl-debut span {
+    background: var(--bordure);
+    color: var(--texte-secondaire);
+}
+
+.sl-fin { color: var(--texte-secondaire); }
+.sl-fin span {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* --- Alternatives --- */
+.exo-alts {
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+}
+
+.exo-alts summary {
+    cursor: pointer;
+    color: var(--texte-discret);
+    padding: 0.25rem 0;
+}
+.exo-alts summary:hover { color: var(--accent); }
+
+.exo-alts ul {
+    margin: 0.4rem 0 0 1.1rem;
+    color: var(--texte-secondaire);
+}
+.exo-alts li { margin-bottom: 0.25rem; }
+
+.exo-video {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+}
+.exo-video:hover { text-decoration: underline; }
+
+.entr-avertissement {
+    margin-top: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--texte-muted);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ===== ONGLET REPAS ===== */
+.repas-intro {
+    color: var(--texte-secondaire);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+}
+
+.repas-timeline {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.repas-item {
+    display: flex;
+    gap: 1.1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+.repas-item:last-child { border-bottom: none; }
+
+.repas-heure {
+    flex: 0 0 78px;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.92rem;
+    padding-top: 0.1rem;
+}
+
+.repas-corps { flex: 1 1 auto; min-width: 0; }
+
+.repas-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.repas-kcal {
+    font-size: 0.82rem;
+    color: var(--texte-discret);
+    white-space: nowrap;
+}
+
+.repas-corps p {
+    font-size: 0.9rem;
+    color: var(--texte-secondaire);
+    line-height: 1.55;
+}
+
+.repas-principes {
+    margin-left: 1.1rem;
+    color: var(--texte-secondaire);
+    font-size: 0.92rem;
+}
+.repas-principes li { margin-bottom: 0.45rem; line-height: 1.55; }
+
+/* ===== ONGLET JOURNAL ===== */
+.journal-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.journal-controles label { display: block; }
+.journal-controles label span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--texte-discret);
+    margin-bottom: 0.3rem;
+}
+
+.journal-controles input[type="date"] {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+    font-family: inherit;
+}
+
+.journal-jours { display: flex; gap: 0.4rem; }
+
+.journal-jour-btn {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    color: var(--texte-secondaire);
+    border-radius: 6px;
+    padding: 0.5rem 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+.journal-jour-btn:hover { border-color: var(--accent); color: var(--texte); }
+.journal-jour-btn.actif {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+.journal-titre { font-size: 1.1rem; margin-bottom: 0.35rem; }
+
+.journal-ref {
+    font-size: 0.87rem;
+    color: var(--texte-discret);
+    margin-bottom: 1.1rem;
+}
+
+/* Choix de la salle */
+.journal-salles {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: -0.4rem 0 1.1rem;
+}
+.journal-salles-label {
+    font-size: 0.8rem;
+    color: var(--texte-discret);
+    margin-right: 0.25rem;
+}
+.journal-salle-btn {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    color: var(--texte-secondaire);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+.journal-salle-btn.actif {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+    color: var(--texte);
+    font-weight: 600;
+}
+
+.journal-plan-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--texte-discret);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    vertical-align: middle;
+}
+
+.journal-brouillon {
+    font-size: 0.84rem;
+    color: var(--legend);
+    margin: -0.5rem 0 0.9rem;
+}
+
+.journal-lien {
+    background: none;
+    border: none;
+    color: var(--texte-discret);
+    font-family: inherit;
+    font-size: 0.84rem;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0.3rem 0;
+}
+.journal-lien:hover { color: var(--texte); }
+
+.journal-liste {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Une ligne = poignée ⠿ + corps */
+.journal-ligne {
+    display: flex;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.6rem 0.75rem 0.65rem 0.25rem;
+    border-bottom: 1px solid var(--bordure);
+    background: var(--bg-secondaire);
+    position: relative;
+    transition: transform 0.15s ease;
+}
+.journal-ligne:last-child { border-bottom: none; }
+.journal-ligne-remplie { box-shadow: inset 3px 0 0 #2ecc71; }
+.journal-ligne.en-deplacement {
+    transition: none;
+    z-index: 5;
+    box-shadow: 0 6px 18px var(--ombre-forte);
+    opacity: 0.96;
+}
+body.journal-glisse { user-select: none; -webkit-user-select: none; }
+
+.journal-poignee {
+    flex: 0 0 26px;
+    background: none;
+    border: none;
+    color: var(--texte-muted);
+    font-size: 1.1rem;
+    cursor: grab;
+    touch-action: none;          /* indispensable pour glisser au doigt */
+    padding: 0;
+    align-self: flex-start;
+    height: 2rem;
+}
+.journal-ligne.en-deplacement .journal-poignee { cursor: grabbing; color: var(--accent); }
+
+.journal-corps { flex: 1; min-width: 0; }
+
+.journal-entete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.journal-exo-nom,
+.journal-exo-select {
+    font-size: 0.92rem;
+    font-weight: 600;
+    min-width: 0;
+}
+/* La liste des alternatives ressemble à un titre, avec un ▾ discret */
+.journal-exo-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 0.1rem center;
+    border: none;
+    color: var(--texte);
+    font-family: inherit;
+    padding: 0 1rem 0 0;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    cursor: pointer;
+}
+.journal-exo-select option { background: var(--bg-secondaire); color: var(--texte); }
+.journal-ligne-alt .journal-exo-select { color: var(--legend); }
+.journal-series { font-size: 0.76rem; color: var(--texte-discret); white-space: nowrap; }
+
+/* Dernière perf + PB, sur une ligne compacte */
+.journal-histo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.75rem;
+    font-size: 0.78rem;
+    margin: 0.15rem 0 0.4rem;
+    color: var(--texte-discret);
+}
+.journal-prec { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.35rem; min-width: 0; }
+.journal-histo-label { color: var(--texte-muted); }
+.journal-precedent-val { color: var(--legend); font-weight: 600; }
+.journal-precedent-vide { color: var(--texte-muted); }
+.journal-ctx { display: inline-flex; align-items: center; gap: 0.2rem; color: var(--texte-discret); }
+.journal-pb { white-space: nowrap; }
+.journal-pb strong { color: var(--texte); }
+.journal-badge-salle {
+    font-size: 0.7rem;
+    border: 1px dashed var(--bordure);
+    border-radius: 999px;
+    padding: 0 0.4rem;
+    white-space: nowrap;
+}
+
+.journal-saisie { display: flex; gap: 0.4rem; align-items: stretch; }
+
+.journal-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+    border-radius: 5px;
+    padding: 0.45rem 0.6rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    width: 100%;
+}
+.journal-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.journal-opts-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 48%;
+    background: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    color: var(--texte-muted);
+    border-radius: 5px;
+    padding: 0 0.5rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+.journal-opts-btn.rempli { color: var(--texte-secondaire); }
+.journal-opts-btn.ouvert { border-color: var(--accent); color: var(--texte); }
+.journal-opts-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.journal-opts-roue { font-size: 0.95rem; }
+
+.grip-icone { width: 26px; height: 16px; flex: none; }
+.journal-grip-resume { display: inline-flex; }
+.journal-ctx .grip-icone,
+.journal-opts-resume .grip-icone { width: 22px; height: 14px; }
+
+.journal-nouveau-pb {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2ecc71;
+}
+.journal-nouveau-pb[hidden] { display: none; }
+
+/* Panneau d'options (replié par défaut) */
+.journal-opts {
+    margin-top: 0.5rem;
+    padding: 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    background: var(--bg-principal);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.journal-opt-groupe { display: block; }
+.journal-opt-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--texte-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.3rem;
+}
+.journal-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.journal-chip {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    color: var(--texte-secondaire);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+.journal-chip.actif {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+    color: var(--texte);
+    font-weight: 600;
+}
+.journal-chips-grips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+}
+.journal-chip-grip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    border-radius: 8px;
+    padding: 0.4rem 0.3rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    text-align: center;
+}
+.journal-chip-grip .grip-icone { width: 34px; height: 20px; }
+.journal-hauteur {
+    width: 6.5rem;
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+    border-radius: 5px;
+    padding: 0.4rem 0.55rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+.journal-hauteur:focus { outline: none; border-color: var(--accent); }
+
+.journal-plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.6rem;
+}
+
+.journal-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+#btn-journal-sauver {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.4rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+#btn-journal-sauver:hover { background: var(--accent-hover); }
+
+.journal-confirmation { color: var(--legend); font-size: 0.85rem; }
+
+.journal-aide {
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    color: var(--texte-muted);
+    line-height: 1.6;
+}
+
+/* ===== MODALE D'INFORMATION (succès / échec) ===== */
+.modal-info { text-align: center; max-width: 420px; }
+
+.modal-info-icone {
+    width: 46px; height: 46px;
+    margin: 0 auto 0.75rem;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.modal-info-succes .modal-info-icone { background: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 2px solid #2ecc71; }
+.modal-info-erreur .modal-info-icone { background: rgba(233, 69, 96, 0.15); color: var(--accent); border: 2px solid var(--accent); }
+
+.modal-info-titre {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--texte);
+}
+.modal-info-succes .modal-info-titre { color: #2ecc71; }
+.modal-info-erreur .modal-info-titre { color: var(--accent); }
+
+.modal-info .modal-buttons { justify-content: center; }
+.modal-info .modal-btn-confirmer { min-width: 110px; }
+
+/* Bandeau "le plan pilote déjà tes kcal" dans la section Objectif */
+.objectif-plan-actif { margin-top: 0.85rem; line-height: 1.55; }
+
+/* Note sous le champ Poids du profil */
+.champ-note {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--texte-discret);
+    margin: -0.35rem 0 0.75rem;
+    font-style: italic;
+}
+
+/* ===== NAVIGATION PAR VUES ===== */
+/* Une seule section visible à la fois, transition horizontale. */
+
+.vue-inactive { display: none !important; }
+
+.vue-active { display: block; }
+
+@keyframes glisse-depuis-droite {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes glisse-depuis-gauche {
+    from { opacity: 0; transform: translateX(-28px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.vue-active.entre-droite { animation: glisse-depuis-droite 0.22s ease-out; }
+.vue-active.entre-gauche { animation: glisse-depuis-gauche 0.22s ease-out; }
+
+/* Respecter les préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .vue-active.entre-droite,
+    .vue-active.entre-gauche { animation: none; }
+}
+
+/* Onglet de nav actif */
+nav a.nav-actif {
+    color: var(--accent) !important;
+    font-weight: 600;
+}
+
+/* --- Barre de contrôle en bas --- */
+#vue-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 3rem;
+    border-top: 1px solid var(--bordure);
+}
+
+.vue-fleche {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    color: var(--texte-secondaire);
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    min-width: 0;
+}
+
+.vue-fleche:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--texte);
+}
+
+.vue-fleche:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.vue-chevron { font-size: 1.05rem; line-height: 1; }
+
+.vue-position {
+    display: flex;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+}
+
+.vue-point {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: var(--bordure);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.vue-point:hover { background: var(--texte-discret); }
+.vue-point.actif {
+    background: var(--accent);
+    width: 24px;
+    border-radius: 5px;
+}
+
+/* ===== BADGES D'EXERCICE (type + rang) ===== */
+.exo-badges {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-top: 0.3rem;
+}
+
+.exo-badge {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    white-space: nowrap;
+}
+
+.badge-poly {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.35);
+}
+
+.badge-iso {
+    background: rgba(240, 160, 32, 0.15);
+    color: var(--legend);
+    border: 1px solid rgba(240, 160, 32, 0.35);
+}
+
+.badge-optionnel {
+    background: transparent;
+    color: var(--texte-muted);
+    border: 1px dashed var(--bordure);
+}
+
+/* Un exercice optionnel est visuellement en retrait */
+.exo-optionnel .exo-titre strong { color: var(--texte-secondaire); }
+.exo-optionnel { opacity: 0.82; }
+
+/* Légende des badges en haut du programme */
+.entr-legende-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--texte-secondaire);
+}
+.entr-legende-badges > div {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* ===== BANDEAU MODE LOCAL ===== */
+/* Un mode de stockage silencieux est un piège : on croit sauvegarder en ligne
+   alors que tout reste dans le navigateur. Le bandeau est donc permanent. */
+#bandeau-local {
+    background: var(--legend);
+    color: #fff;
+    padding: 0.55rem 1rem;
+    font-size: 0.84rem;
+    text-align: center;
+    line-height: 1.5;
+    position: relative;
+    z-index: 500;
+}
+
+#bandeau-local strong { font-weight: 700; }
+#bandeau-local em { font-style: italic; }
+
+#btn-quitter-local {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    border-radius: 5px;
+    padding: 0.15rem 0.6rem;
+    margin-left: 0.5rem;
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+#btn-quitter-local:hover { background: rgba(255, 255, 255, 0.3); }
+
+#btn-passer-local { margin-top: 0.5rem; }
+
+/* ===== TABLEAU DE BORD (section Suivi) ===== */
+#tableau-de-bord { margin-bottom: 1.75rem; }
+
+.bord-phase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 0.9rem;
+}
+
+.bord-phase-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texte-discret);
+}
+.bord-phase strong { font-size: 1.02rem; }
+.bord-phase-fin { font-size: 0.82rem; color: var(--texte-discret); margin-left: auto; }
+
+.bord-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 0.75rem;
+}
+
+.bord-carte {
+    background: var(--bg-secondaire);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+}
+
+.bord-carte-primaire { border-color: var(--accent); }
+
+.bord-carte h4 {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-discret);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.bord-valeur {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--texte);
+}
+
+.bord-label {
+    font-size: 0.78rem;
+    color: var(--texte-discret);
+    margin-top: 0.15rem;
+}
+
+.bord-ok { color: #2ecc71 !important; }
+.bord-attention { color: var(--accent) !important; }
+.bord-info { color: var(--legend) !important; }
+
+.bord-note {
+    margin-top: 0.9rem;
+    background: var(--bg-hover);
+    border-left: 3px solid var(--legend);
+    border-radius: 0 6px 6px 0;
+    padding: 0.7rem 1rem;
+    font-size: 0.87rem;
+    color: var(--texte-secondaire);
+    line-height: 1.6;
+}
+
+/* Colonne moyenne 7j dans le tableau */
+.col-moy7 { font-weight: 600; }
+.moy7-n { font-size: 0.72rem; color: var(--texte-muted); font-weight: 400; }
+
+/* Carte tour de taille (graphiques) */
+.taille-invite {
+    color: var(--texte-discret);
+    font-size: 0.9rem;
+    padding: 1rem 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    #entrainement { padding: 1.25rem 1rem 3rem; }
+
+    .entr-onglet { padding: 0.6rem 0.75rem; font-size: 0.92rem; }
+
+    .entr-jour-entete { gap: 0.7rem; padding: 0.85rem 1rem; }
+    .entr-jour-compte { display: none; }
+    .entr-jour-contenu { padding: 0 1rem 1rem; }
+
+    .exo-tete { flex-wrap: wrap; }
+    .exo-series { order: 3; margin-left: 34px; }
+
+    /* Journal : 16px évite le zoom automatique d'iOS au focus */
+    .journal-input, .journal-hauteur { font-size: 16px; }
+    .journal-controles { gap: 0.75rem; }
+    .journal-jours { flex-wrap: wrap; }
+    .journal-jour-btn { padding: 0.45rem 0.7rem; }
+
+
+    .repas-item { flex-direction: column; gap: 0.3rem; }
+    .repas-heure { flex: none; }
+
+    .bord-valeur { font-size: 1.2rem; }
+    .bord-phase-fin { margin-left: 0; width: 100%; }
+}

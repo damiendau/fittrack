@@ -1,0 +1,161 @@
+/* ===== ZONE RÉSULTATS ===== */
+#resultats-profil {
+    margin-top: 30px;
+}
+
+/* ===== SECTIONS "À VENIR" ===== */
+section p {
+    color: var(--texte-muted);
+    font-style: italic;
+}
+
+/* ===== CARTES RÉSULTATS ===== */
+#resultats-profil h3 {
+    color: var(--accent);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.resultat-carte {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.resultat-carte h4 {
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resultat-valeur {
+    color: var(--accent);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.resultat-label {
+    color: var(--texte-discret);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* ===== GRAPHIQUE IMC ===== */
+.imc-barre-container {
+    margin-top: 20px;
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.imc-barre {
+    display: flex;
+    height: 30px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.imc-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.imc-zone span {
+    display: none;
+}
+
+/* Le marqueur */
+.imc-marqueur {
+    position: absolute;
+    top: -8px;
+    transform: translateX(-50%);
+    transition: left 0.8s ease;
+}
+
+.imc-marqueur-triangle {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 14px solid white;
+    filter: drop-shadow(0 2px 4px var(--ombre-forte));
+}
+
+/* Échelle de valeurs sous la barre */
+.imc-echelle {
+    position: relative;       /* Parent pour les spans absolus */
+    height: 20px;             /* Hauteur fixe pour le texte */
+    margin-top: 6px;
+}
+
+.imc-echelle span {
+    font-size: 0.75rem;
+    color: var(--texte-discret);
+}
+
+/* Labels des catégories sous la barre */
+.imc-labels {
+    display: flex;
+    margin-top: 8px;
+}
+
+.imc-labels span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ===== SECTION OBJECTIF ===== */
+.objectif-resume {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.objectif-carte {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.objectif-carte h4 {
+    color: var(--texte-secondaire);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.objectif-carte .valeur {
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.objectif-alerte {
+    background-color: rgba(233, 69, 96, 0.1);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 15px 20px;
+    color: var(--accent);
+    margin-top: 15px;
+}
+
+.objectif-ok {
+    background-color: rgba(46, 204, 113, 0.1);
+    border: 1px solid #2ecc71;
+    border-radius: 10px;
+    padding: 15px 20px;
+    color: #2ecc71;
+    margin-top: 15px;
+}
+

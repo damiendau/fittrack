@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "_backup-*/**",
+      "_LISEZMOI.txt",
+      "*.js.txt",
+      "suivi-tableau.txt"
+    ]
+  }
+}

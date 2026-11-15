@@ -1,0 +1,57 @@
+/* ===== SECTION GRAPHIQUES ===== */
+.graphique-controles {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.btn-vue {
+    background-color: transparent;
+    color: var(--texte);
+    border: 1px solid var(--bordure);
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-vue:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-vue.actif {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.graphique-carte {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.graphique-carte h4 {
+    color: var(--texte-secondaire);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.graphique-wrapper {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+.graphique-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+

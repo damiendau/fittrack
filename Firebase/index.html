@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Suivi Fitness</title>
+    <!-- CSS découpé en modules pour faciliter la maintenance -->
+<link rel="stylesheet" href="base.css?v=2026-11-15b">
+<link rel="stylesheet" href="nav.css?v=2026-11-15b">
+<link rel="stylesheet" href="ecrans.css?v=2026-11-15b">
+<link rel="stylesheet" href="formulaires.css?v=2026-11-15b">
+<link rel="stylesheet" href="resultats.css?v=2026-11-15b">
+<link rel="stylesheet" href="suivi-tableau.css?v=2026-11-15b">
+<link rel="stylesheet" href="graphiques.css?v=2026-11-15b">
+<link rel="stylesheet" href="entrainement.css?v=2026-11-15b">
+<link rel="stylesheet" href="responsive.css?v=2026-11-15b">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ===== ÉCRAN SÉLECTION PROFIL ===== -->
+<div id="ecran-connexion">
+    <div class="connexion-container">
+        <h1 class="profil-logo">FitTrack</h1>
+        <p data-i18n="connexion.sousTitre">Connectez-vous pour accéder à vos données</p>
+        <button type="button" id="btn-connexion-google" class="btn-google">
+            <svg width="20" height="20" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span data-i18n="connexion.google">Se connecter avec Google</span>
+        </button>
+        <p id="connexion-erreur" class="connexion-erreur"></p>
+    </div>
+</div>
+
+<div id="ecran-profil" class="cache">
+    <div class="profil-container">
+        <h1 class="profil-logo">FitTrack</h1>
+        <h2 data-i18n="ecran.sousTitre">Choisissez un profil</h2>
+
+        <div id="liste-profils">
+            <!-- Les profils existants apparaîtront ici -->
+        </div>
+
+        <div class="profil-creation">
+            <input type="text" id="nouveau-profil-nom" data-i18n-placeholder="ecran.placeholder" placeholder="Nom du nouveau profil" maxlength="30">
+            <button type="button" id="btn-creer-profil" data-i18n="ecran.creer">Créer un profil</button>
+        </div>
+
+        <div class="profil-actions-globales">
+            <button type="button" id="btn-importer" class="btn-secondaire" data-i18n="ecran.importer">Importer des données</button>
+            <input type="file" id="input-import" accept=".json" style="display: none;">
+            <button type="button" id="btn-deconnexion" class="btn-secondaire btn-deconnexion" data-i18n="connexion.deconnexion">Se déconnecter</button>
+        </div>
+    </div>
+</div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <!-- Ce sera notre menu pour naviguer entre les sections -->
+    <nav class="cache">
+        <h1>FitTrack</h1>
+        <ul>
+            <li><a href="#profil" data-i18n="nav.profil">Profil</a></li>
+            <li><a href="#objectif" data-i18n="nav.objectif">Objectif</a></li>
+            <li><a href="#suivi" data-i18n="nav.suivi">Suivi</a></li>
+            <li><a href="#entrainement" data-i18n="nav.entrainement">Entraînement</a></li>
+            <li><a href="#graphiques" data-i18n="nav.graphiques">Graphiques</a></li>
+            <li><button type="button" id="btn-exporter" class="nav-btn" data-i18n="nav.exporter">Exporter</button></li>
+            <li><button type="button" id="btn-changer-profil" class="nav-btn" data-i18n="nav.changerProfil">Changer de profil</button></li>
+            <li><button type="button" id="btn-theme" class="btn-theme" title="Changer de thème">🌙</button></li>
+            <!-- Sélecteur de langue — les drapeaux ! -->
+            <li>
+                <div class="langue-selecteur">
+                    <!-- Drapeaux en SVG : les emojis ne s'affichent pas partout (Windows les montre en texte) -->
+                    <button type="button" class="btn-langue actif" data-langue="fr" title="Français">
+                        <svg width="24" height="16" viewBox="0 0 3 2">
+                            <rect width="1" height="2" fill="#002395"/>
+                            <rect x="1" width="1" height="2" fill="#fff"/>
+                            <rect x="2" width="1" height="2" fill="#ED2939"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="btn-langue" data-langue="en" title="English">
+                        <svg width="24" height="16" viewBox="0 0 60 40">
+                            <rect width="60" height="40" fill="#012169"/>
+                            <line x1="0" y1="0" x2="60" y2="40" stroke="#fff" stroke-width="8"/>
+                            <line x1="60" y1="0" x2="0" y2="40" stroke="#fff" stroke-width="8"/>
+                            <line x1="30" y1="0" x2="30" y2="40" stroke="#fff" stroke-width="12"/>
+                            <line x1="0" y1="20" x2="60" y2="20" stroke="#fff" stroke-width="12"/>
+                            <line x1="30" y1="0" x2="30" y2="40" stroke="#C8102E" stroke-width="7"/>
+                            <line x1="0" y1="20" x2="60" y2="20" stroke="#C8102E" stroke-width="7"/>
+                        </svg>
+                    </button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENU PRINCIPAL (caché tant que pas de profil chargé) ===== -->
+    <main class="cache">
+
+    <!-- ===== SECTION 1 : PROFIL ===== -->
+    <!-- Chaque section a un id unique, c'est ce qui nous permettra 
+         de les afficher/masquer avec le JS plus tard -->
+    <section id="profil">
+        <h2 data-i18n="profil.titre">Mon Profil</h2>
+
+        <form id="form-profil">
+            
+            <!-- Genre -->
+            <fieldset>
+                <legend data-i18n="profil.genre">Genre</legend>
+                <label>
+                    <input type="radio" name="genre" value="homme" required>
+                    <span data-i18n="profil.homme">Homme</span>
+                </label>
+                <label>
+                    <input type="radio" name="genre" value="femme">
+                    <span data-i18n="profil.femme">Femme</span>
+                </label>
+            </fieldset>
+
+            <!-- Âge -->
+            <label for="age" data-i18n="profil.age">Âge (années)</label>
+            <input type="number" id="age" name="age" min="10" max="120" required>
+
+            <!-- Taille -->
+            <label for="taille" data-i18n="profil.taille">Taille (cm)</label>
+            <input type="number" id="taille" name="taille" min="100" max="250" required>
+
+            <!-- Poids -->
+            <label for="poids" data-i18n="profil.poids">Poids (kg)</label>
+            <input type="number" id="poids" name="poids" min="30" max="300" step="0.01" required>
+            <small class="champ-note" data-i18n="profil.poidsAuto">Calé automatiquement sur la moyenne 7 jours de ton suivi.</small>
+
+            <!-- Activité physique -->
+<fieldset>
+
+    <legend data-i18n="profil.activite">Activité physique</legend>
+    <p class="fieldset-info" data-i18n="profil.selectSports">Sélectionnez vos sports :</p>
+
+    <div id="liste-sports">
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="musculation">
+                <span data-i18n="sport.musculation">Musculation</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="3">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="400">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="course">
+                <span data-i18n="sport.course">Course à pied</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="3">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="600">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="natation">
+                <span data-i18n="sport.natation">Natation</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="2">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="500">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="cyclisme">
+                <span data-i18n="sport.cyclisme">Cyclisme</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="2">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="450">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="football">
+                <span data-i18n="sport.football">Football</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="2">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="500">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="basketball">
+                <span data-i18n="sport.basketball">Basketball</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="2">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="480">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="yoga">
+                <span data-i18n="sport.yoga">Yoga</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="2">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="200">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="boxe">
+                <span data-i18n="sport.boxe">Boxe</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="3">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="600">
+                </label>
+            </div>
+        </div>
+
+        <div class="sport-item">
+            <label class="sport-checkbox">
+                <input type="checkbox" name="sports" value="crossfit">
+                <span data-i18n="sport.crossfit">CrossFit</span>
+            </label>
+            <div class="sport-details">
+                <label><span data-i18n="profil.seances">Séances/semaine</span>
+                    <input type="number" class="seances-sport" min="0" max="14" value="3">
+                </label>
+                <label><span data-i18n="profil.kcalSeance">Kcal/séance (vide = auto)</span>
+                    <input type="number" class="kcal-sport" min="0" max="3000" placeholder="550">
+                </label>
+            </div>
+        </div>
+
+    </div>
+</fieldset>
+
+            <!-- Choix de la formule pour le métabolisme de base -->
+            <fieldset>
+                <legend data-i18n="profil.formule">Formule du métabolisme de base</legend>
+                <label>
+                    <input type="radio" name="formule" value="harris" checked>
+                    Harris-Benedict
+                </label>
+                <label>
+                    <input type="radio" name="formule" value="mifflin">
+                    Mifflin-St Jeor
+                </label>
+            </fieldset>
+
+            <button type="submit" data-i18n="profil.btnCalculer">Calculer mes résultats</button>
+        </form>
+
+<div id="resultats-profil">
+    <!-- Graphique IMC -->
+    <div id="imc-graphique" class="resultat-carte" style="display: none;">
+        <h4 data-i18n="resultat.votreImc">Votre IMC</h4>
+        <p class="resultat-valeur" id="imc-valeur"></p>
+        <p class="resultat-label" id="imc-categorie"></p>
+
+        <!-- La barre IMC -->
+<div class="imc-barre-container">
+    <div class="imc-barre">
+        <div class="imc-zone" style="flex: 18.5; background: #3498db;"></div>
+        <div class="imc-zone" style="flex: 6.5; background: #2ecc71;"></div>
+        <div class="imc-zone" style="flex: 5; background: #f39c12;"></div>
+        <div class="imc-zone" style="flex: 5; background: #e67e22;"></div>
+        <div class="imc-zone" style="flex: 5; background: #e74c3c;"></div>
+        <div class="imc-zone" style="flex: 10; background: #c0392b;"></div>
+    </div>
+    <!-- Le marqueur -->
+    <div class="imc-marqueur" id="imc-marqueur">
+        <div class="imc-marqueur-triangle"></div>
+    </div>
+    <!-- Labels des catégories -->
+    <div class="imc-labels">
+        <span style="flex: 18.5; color: #3498db;" data-i18n="imc.maigreur">Maigreur</span>
+        <span style="flex: 6.5; color: #2ecc71;" data-i18n="imc.normal">Normal</span>
+        <span style="flex: 5; color: #f39c12;" data-i18n="imc.surpoids">Surpoids</span>
+        <span style="flex: 5; color: #e67e22;" data-i18n="imc.obesiteModere">Obésité modérée</span>
+        <span style="flex: 5; color: #e74c3c;" data-i18n="imc.obesiteSevere">Obésité sévère</span>
+        <span style="flex: 10; color: #c0392b;" data-i18n="imc.morbide">Morbide</span>
+    </div>
+    <!-- Échelle de valeurs — positionnée proportionnellement -->
+    <div class="imc-echelle">
+        <span style="position: absolute; left: 0;">0</span>
+        <span style="position: absolute; left: 37%; transform: translateX(-50%);">18.5</span>
+        <span style="position: absolute; left: 50%; transform: translateX(-50%);">25</span>
+        <span style="position: absolute; left: 60%; transform: translateX(-50%);">30</span>
+        <span style="position: absolute; left: 70%; transform: translateX(-50%);">35</span>
+        <span style="position: absolute; left: 80%; transform: translateX(-50%);">40</span>
+        <span style="position: absolute; right: 0;">50</span>
+    </div>
+</div>
+
+    <!-- Les autres résultats viendront ici via le JS -->
+    <div id="autres-resultats"></div>
+</div>
+
+    </section>
+
+<!-- ===== SECTION 2 : OBJECTIF ===== -->
+<section id="objectif">
+    <h2 data-i18n="objectif.titre">Mon Objectif</h2>
+
+    <form id="form-objectif">
+
+        <!-- Type d'objectif -->
+        <fieldset>
+            <legend data-i18n="objectif.type">Type d'objectif</legend>
+            <label>
+                <input type="radio" name="type-objectif" value="prise-de-masse" required>
+                <span data-i18n="objectif.priseDeMasse">Prise de masse</span>
+            </label>
+            <label>
+                <input type="radio" name="type-objectif" value="seche">
+                <span data-i18n="objectif.seche">Sèche</span>
+            </label>
+            <label>
+                <input type="radio" name="type-objectif" value="maintien">
+                <span data-i18n="objectif.maintien">Maintien</span>
+            </label>
+        </fieldset>
+
+        <!-- Poids cible -->
+        <label for="poids-cible" data-i18n="objectif.poidsCible">Poids cible (kg)</label>
+        <input type="number" id="poids-cible" name="poids-cible" min="30" max="300" step="0.01" required>
+
+        <!-- Date cible -->
+        <label for="date-cible" data-i18n="objectif.dateCible">Date cible</label>
+        <input type="date" id="date-cible" name="date-cible" required>
+
+        <button type="submit" data-i18n="objectif.btnDefinir">Définir mon objectif</button>
+    </form>
+
+    <!-- Zone résultats objectif -->
+    <div id="resultats-objectif"></div>
+</section>
+
+<!-- ===== SECTION 3 : SUIVI ===== -->
+<section id="suivi">
+    <h2 data-i18n="suivi.titre">Suivi quotidien</h2>
+
+    <!-- Tableau de bord : l'état du jour, basé sur la moyenne 7j -->
+    <div id="tableau-de-bord"></div>
+
+    <!-- Formulaire d'ajout d'une entrée -->
+    <form id="form-suivi">
+        <div class="suivi-inputs">
+            <label>
+                <span data-i18n="suivi.date">Date</span>
+                <input type="date" id="suivi-date" required>
+            </label>
+            <label>
+                <span data-i18n="suivi.poidsJour">Poids du jour (kg)</span>
+                <input type="number" id="suivi-poids" min="30" max="300" step="0.01" required>
+            </label>
+            <label>
+                <span data-i18n="suivi.kcalIngerees">Kcal ingérées</span>
+                <div class="kcal-input-group">
+                    <input type="text" id="suivi-kcal" inputmode="decimal" data-i18n-placeholder="suivi.placeholder" placeholder="Saisie manuelle">
+                    <button type="button" id="btn-calculer-kcal" class="btn-calculer-kcal" data-i18n="suivi.btnCalculerKcal">Calculer mes kcal</button>
+                </div>
+            </label>
+            <label>
+                <span data-i18n="suivi.tourTaille">Tour de taille (cm)</span>
+                <input type="number" id="suivi-tour-taille" min="40" max="150" step="0.1" data-i18n-placeholder="suivi.tourTaillePlaceholder" placeholder="1x/semaine">
+            </label>
+        </div>
+        <button type="submit" data-i18n="suivi.btnAjouter">Ajouter au suivi</button>
+    </form>
+
+    <!-- Panneau sélecteur d'aliments -->
+<div id="panneau-aliments" class="panneau-aliments cache">
+    <div class="panneau-header">
+        <h3 data-i18n="aliments.titre">Calculateur de calories</h3>
+        <button type="button" id="btn-fermer-panneau" class="btn-fermer">✕</button>
+    </div>
+
+    <div class="panneau-recherche">
+        <input type="text" id="recherche-aliment" data-i18n-placeholder="aliments.recherche" placeholder="Rechercher un aliment (ex: poulet, riz, pomme...)">
+        <div id="resultats-recherche" class="resultats-recherche"></div>
+    </div>
+
+    <div id="liste-aliments-choisis" class="liste-aliments-choisis">
+        <!-- Aliments ajoutés apparaîtront ici -->
+    </div>
+
+    <div class="panneau-total">
+        <div class="total-macro">
+            <span class="total-kcal" id="total-kcal">0 kcal</span>
+            <span class="total-detail">P: <span id="total-p">0</span>g · G: <span id="total-gl">0</span>g · L: <span id="total-l">0</span>g</span>
+        </div>
+        <button type="button" id="btn-valider-kcal" class="btn-valider-kcal" data-i18n="aliments.valider">Valider</button>
+    </div>
+</div>
+
+    <!-- Tableau de suivi -->
+<!-- Navigation par mois -->
+<div class="mois-navigation">
+    <button type="button" id="mois-precedent" class="mois-fleche" data-i18n="suivi.moisPrecedent">&#8592; Mois précédent</button>
+    <h3 id="mois-titre">Juin 2025</h3>
+    <button type="button" id="mois-suivant" class="mois-fleche" data-i18n="suivi.moisSuivant">Mois suivant &#8594;</button>
+</div>
+
+<!-- Conteneur avec effet slide -->
+<div class="tableau-slide-container">
+    <div class="tableau-container">
+        <table id="tableau-suivi">
+            <thead>
+                <tr>
+                    <th data-i18n="tableau.date">Date</th>
+                    <th data-i18n="tableau.poidsReel">Poids réel</th>
+                    <th data-i18n="tableau.moyenne7j">Moy. 7j</th>
+                    <th data-i18n="tableau.tendance7j">Tend. /sem</th>
+                    <th data-i18n="tableau.objDate">Obj. à date</th>
+                    <th data-i18n="tableau.diffDate">Diff. à date</th>
+                    <th data-i18n="tableau.objFinal">Obj. final</th>
+                    <th data-i18n="tableau.diffFinal">Diff. final</th>
+                    <th data-i18n="tableau.tourTaille">Tour taille</th>
+                    <th data-i18n="tableau.masseGrasse">% Masse grasse</th>
+                    <th data-i18n="tableau.kcalIngerees">Kcal ingérées</th>
+                    <th data-i18n="tableau.kcalObjectif">Kcal objectif</th>
+                    <th data-i18n="tableau.diffKcal">Diff. kcal</th>
+                </tr>
+            </thead>
+            <tbody id="tableau-suivi-body">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<p id="suivi-vide" class="fieldset-info" data-i18n="suivi.aucuneEntree">Aucune entrée pour ce mois.</p>
+</section>
+
+<!-- ===== SECTION 4 : GRAPHIQUES ===== -->
+<section id="graphiques">
+    <h2 data-i18n="graphiques.titre">Mes Graphiques</h2>
+
+    <!-- Sélecteur de vue -->
+    <div class="graphique-controles">
+        <button type="button" id="vue-journaliere" class="btn-vue actif" data-i18n="graphiques.journalier">Journalier</button>
+        <button type="button" id="vue-mensuelle" class="btn-vue" data-i18n="graphiques.mensuel">Mensuel</button>
+    </div>
+
+    <!-- Graphique poids -->
+    <div class="graphique-carte">
+        <h4 data-i18n="graphiques.poids">Évolution du poids</h4>
+        <div class="graphique-wrapper">
+            <canvas id="graphique-poids"></canvas>
+        </div>
+    </div>
+
+    <!-- Graphique kcal -->
+    <div class="graphique-carte">
+        <h4 data-i18n="graphiques.calories">Évolution des calories</h4>
+        <div class="graphique-wrapper">
+            <canvas id="graphique-kcal"></canvas>
+        </div>
+    </div>
+
+    <!-- Graphique tour de taille -->
+    <div class="graphique-carte" id="carte-taille">
+        <h4 data-i18n="graphiques.tourTaille">Tour de taille</h4>
+        <div class="graphique-wrapper">
+            <canvas id="graphique-taille"></canvas>
+        </div>
+        <p class="taille-invite" data-i18n="graphiques.tailleInvite">Mesure ton tour de taille au nombril, à jeun, une fois par semaine. Il faut 2 mesures pour tracer la courbe.</p>
+    </div>
+
+    <p id="graphique-vide" class="fieldset-info" data-i18n="graphiques.vide">Ajoutez des entrées dans le suivi pour voir les graphiques.</p>
+</section>
+
+<!-- ===== SECTION 5 : ENTRAÎNEMENT ===== -->
+<section id="entrainement">
+    <h2 data-i18n="entr.titre">Mon Entraînement</h2>
+
+    <div class="entr-onglets">
+        <button type="button" class="entr-onglet actif" data-onglet="programme" data-i18n="entr.ongletProgramme">Programme</button>
+        <button type="button" class="entr-onglet" data-onglet="repas" data-i18n="entr.ongletRepas">Repas &amp; timing</button>
+        <button type="button" class="entr-onglet" data-onglet="journal" data-i18n="entr.ongletJournal">Journal des charges</button>
+    </div>
+
+    <div id="entrainement-contenu"></div>
+</section>
+
+    </main>
+
+<!-- Firebase SDK -->
+<!-- Détection du mode local — DOIT précéder firebase-config.js -->
+<script src="stockage-local.js?v=2026-11-15b"></script>
+
+<!-- Firebase SDK (inutilisé en mode local) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Config et données -->
+<script src="firebase-config.js?v=2026-11-15b"></script>
+<script src="aliments.js?v=2026-11-15b"></script>
+<script src="traductions.js?v=2026-11-15b"></script>
+<script src="langues.js?v=2026-11-15b"></script>
+
+<!-- App — chaque fichier gère un aspect de l'application -->
+<script src="langue-ui.js?v=2026-11-15b"></script>
+<script src="profils.js?v=2026-11-15b"></script>
+<script src="profil-calculs.js?v=2026-11-15b"></script>
+<script src="plan-phases.js?v=2026-11-15b"></script>
+<script src="phases.js?v=2026-11-15b"></script>
+<script src="objectif.js?v=2026-11-15b"></script>
+<script src="suivi-tableau.js?v=2026-11-15b"></script>
+<script src="graphiques-charts.js?v=2026-11-15b"></script>
+<script src="nav-scroll.js?v=2026-11-15b"></script>
+<script src="aliments-panneau.js?v=2026-11-15b"></script>
+<script src="entrainement-data.js?v=2026-11-15b"></script>
+<script src="entrainement.js?v=2026-11-15b"></script>
+<script src="vues.js?v=2026-11-15b"></script>
+<script src="theme.js?v=2026-11-15b"></script>
+<script src="init.js?v=2026-11-15b"></script>
+</body>
+</html>
