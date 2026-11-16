@@ -252,7 +252,8 @@ function migrerSeance(s) {
 // Historique rattaché à un autre id (voir ALIAS_EXOS_JOURNAL). Idempotent.
 function appliquerAlias(s) {
     ALIAS_EXOS_JOURNAL.forEach(function(a) {
-        if (!(s.date < a.avant)) return;
+        const concernee = a.dates ? a.dates.indexOf(s.date) !== -1 : s.date < a.avant;
+        if (!concernee) return;
         s.lignes.forEach(function(l) {
             if (l.id === a.de) l.id = a.vers;
             if (l.slot === a.de) l.slot = a.vers;
@@ -739,10 +740,87 @@ function rendreJournal() {
             <button type="button" class="journal-lien" id="btn-journal-plan">${t("journal.planDefaut")}</button>
             ${planPerso ? `<button type="button" class="journal-lien" id="btn-journal-plan-reset">${t("journal.planReset")}</button>` : ""}
         </div>
+        ${rendreHistorique(lg, jour.code, dateSaisie)}
         <p class="journal-aide">${t("journal.aide")}</p>
     `;
 
     return html;
+}
+
+// --- Bloc « Dernières séances » (replié par défaut) ---
+// Toutes les séances enregistrées, tous jours confondus, la plus récente en
+// haut. Un tap ouvre la séance dans le journal ; 📋 copie sa description
+// Strava sans avoir à l'ouvrir.
+let historiqueOuvert = false;
+let historiqueTout = false;
+const HISTORIQUE_NB = 10;
+
+function libelleCourtJour(jourCode, jourNum, lg) {
+    const jour = PROGRAMME.find(function(j) { return j.code === jourCode; });
+    const prefixe = (lg === "en" ? "D" : "J") + (jourNum || (jour ? jour.jour : "?"));
+    return jour ? prefixe + " · " + jour.nom[lg].split(" · ")[0] : prefixe;
+}
+
+function seancesTriees() {
+    return seancesJournal().slice().sort(function(a, b) {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return (a.jourNum || 0) - (b.jourNum || 0);
+    });
+}
+
+function rendreHistorique(lg, codeActif, dateActive) {
+    const toutes = seancesTriees();
+    const visibles = historiqueTout ? toutes : toutes.slice(0, HISTORIQUE_NB);
+
+    let html = `<details class="journal-historique" id="journal-historique" ${historiqueOuvert ? "open" : ""}>
+        <summary>${t("journal.historique")} <span class="journal-historique-nb">(${toutes.length})</span></summary>`;
+
+    if (!toutes.length) {
+        html += `<p class="journal-historique-vide">${t("journal.historiqueVide")}</p></details>`;
+        return html;
+    }
+
+    html += `<ul class="journal-historique-liste">`;
+    visibles.forEach(function(s) {
+        const nbRemplis = s.lignes.filter(function(l) { return l.val && String(l.val).trim(); }).length;
+        const actif = s.jourCode === codeActif && s.date === dateActive;
+        const infos = [t("journal.nbExos", nbRemplis)];
+        if (s.salle) infos.push(echapper(nomSalle(s.salle)));
+        html += `<li class="journal-historique-ligne ${actif ? "actif" : ""}">
+            <button type="button" class="journal-historique-ouvrir" data-ouvrir-seance="${echapper(s.date)}|${echapper(s.jourCode)}">
+                <span class="journal-historique-date">${formaterDate(s.date)}</span>
+                <span class="journal-historique-jour">${echapper(libelleCourtJour(s.jourCode, s.jourNum, lg))}</span>
+                <span class="journal-historique-infos">${infos.join(" · ")}</span>
+            </button>
+            <button type="button" class="journal-historique-copier" data-copier-seance="${echapper(s.date)}|${echapper(s.jourCode)}" title="${t("journal.copierStrava")}" aria-label="${t("journal.copierStrava")}">📋</button>
+        </li>`;
+    });
+    html += `</ul>`;
+
+    if (toutes.length > HISTORIQUE_NB) {
+        html += `<button type="button" class="journal-lien" id="btn-historique-tout">${historiqueTout ? t("journal.historiqueMoins") : t("journal.historiqueTout", toutes.length)}</button>`;
+    }
+    html += `</details>`;
+    return html;
+}
+
+function trouverSeance(cle) {
+    const morceaux = String(cle).split("|");
+    return seancesJournal().find(function(s) { return s.date === morceaux[0] && s.jourCode === morceaux[1]; }) || null;
+}
+
+function ouvrirSeance(cle) {
+    const s = trouverSeance(cle);
+    if (!s) return;
+    const jour = PROGRAMME.find(function(j) { return j.code === s.jourCode; });
+    if (!jour) return;
+    jourJournalActif = jour.jour;
+    const champ = document.querySelector("#journal-date");
+    if (champ) champ.value = s.date;
+    optionsOuvertes.clear();
+    rafraichirEntrainement();
+    const titre = document.querySelector(".journal-titre");
+    if (titre) titre.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // --- Description Strava (copier-coller) ---
@@ -797,11 +875,16 @@ function copierTexteAncien(texte) {
     });
 }
 
-function copierDescriptionStrava() {
-    const jour = jourActif();
-    if (!jour) return;
-    const brouillon = obtenirBrouillon(jour, dateJournal());
-    const texte = descriptionStrava(brouillon.lignes);
+// Sans argument : la séance affichée dans le journal (même non enregistrée).
+// Avec des lignes : une séance de l'historique.
+function copierDescriptionStrava(lignesSeance) {
+    let lignes = lignesSeance;
+    if (!lignes) {
+        const jour = jourActif();
+        if (!jour) return;
+        lignes = obtenirBrouillon(jour, dateJournal()).lignes;
+    }
+    const texte = descriptionStrava(lignes);
     if (!texte) {
         afficherInfo(t("journal.copieVideTitre"), t("journal.copieVide"), "erreur");
         return;
@@ -1025,6 +1108,21 @@ document.addEventListener("click", function(e) {
 
     if (e.target.closest("#btn-journal-sauver")) { sauverSeance(); return; }
     if (e.target.closest("#btn-journal-strava")) { copierDescriptionStrava(); return; }
+
+    // Bloc « Dernières séances »
+    const btnOuvrir = e.target.closest("[data-ouvrir-seance]");
+    if (btnOuvrir) { ouvrirSeance(btnOuvrir.getAttribute("data-ouvrir-seance")); return; }
+    const btnCopier = e.target.closest("[data-copier-seance]");
+    if (btnCopier) {
+        const s = trouverSeance(btnCopier.getAttribute("data-copier-seance"));
+        if (s) copierDescriptionStrava(s.lignes);
+        return;
+    }
+    if (e.target.closest("#btn-historique-tout")) {
+        historiqueTout = !historiqueTout;
+        rafraichirEntrainement();
+        return;
+    }
     if (e.target.closest("#btn-journal-plan")) { definirPlanParDefaut(); return; }
     if (e.target.closest("#btn-journal-plan-reset")) { reinitialiserPlan(); return; }
 
@@ -1175,3 +1273,9 @@ function finirGlisse() {
 }
 document.addEventListener("pointerup", finirGlisse);
 document.addEventListener("pointercancel", finirGlisse);
+
+// Mémoriser si le bloc « Dernières séances » est ouvert (l'événement toggle
+// ne remonte pas : écoute en phase de capture)
+document.addEventListener("toggle", function(e) {
+    if (e.target && e.target.id === "journal-historique") historiqueOuvert = e.target.open;
+}, true);

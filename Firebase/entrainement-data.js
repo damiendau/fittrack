@@ -621,14 +621,19 @@ const ANCIEN_PROGRAMME_IDS = {
 };
 
 // ===== ALIAS D'EXERCICES (historique rattaché à un autre id) =====
-// Les séances datées AVANT `avant` qui contiennent l'id `de` sont lues comme
-// `vers`. Ex. : jusqu'au 15/11/2026 les « élévations latérales » du journal
+// Les séances datées AVANT `avant` (ou dont la date est dans `dates`) qui
+// contiennent l'id `de` sont lues comme `vers`. Ex. : jusqu'au 15/11/2026 les « élévations latérales » du journal
 // étaient faites à la poulie ; depuis, l'id elevations-laterales = haltères.
 const ALIAS_EXOS_JOURNAL = [
     { de: "elevations-laterales", vers: "elevations-laterales-poulie", avant: "2026-11-16" },
     { de: "squat-barre", vers: "hack-squat", avant: "2026-11-16" },              // « Squat barre (ou hack squat) » = hack squat
     { de: "curl-incline-ou-marteau", vers: "curl-incline-halteres", avant: "2026-11-16" }, // = curl incliné
-    { de: "hip-thrust", vers: "hip-thrust-machine", avant: "2026-11-16" }        // « Hip thrust barre » = machine
+    { de: "hip-thrust", vers: "hip-thrust-machine", avant: "2026-11-16" },       // « Hip thrust barre » = machine
+    { de: "mollets-debout", vers: "mollets-assis", avant: "2026-11-16" },        // J3 « Mollets debout » = mollets assis à la presse
+    // Ancienne « Presse à cuisses » du J3 : > 113 kg ou « incliné » = pieds hauts, le reste = presse horizontale.
+    // Le premier alias qui correspond gagne : les dates explicites passent avant la règle générale.
+    { de: "presse-cuisses", vers: "presse-pieds-hauts", dates: ["2026-09-23", "2026-09-30", "2026-10-14"] },
+    { de: "presse-cuisses", vers: "presse-horizontale", avant: "2026-11-16" }
 ];
 
 // ===== CARDIO PAR PHASE =====
