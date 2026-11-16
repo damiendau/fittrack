@@ -722,6 +722,7 @@ body.journal-glisse { user-select: none; -webkit-user-select: none; }
 .journal-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1.25rem;
 }
@@ -738,6 +739,33 @@ body.journal-glisse { user-select: none; -webkit-user-select: none; }
     transition: background-color 0.2s ease;
 }
 #btn-journal-sauver:hover { background: var(--accent-hover); }
+
+/* Bouton secondaire (copie Strava) */
+.journal-btn-secondaire {
+    background: transparent;
+    color: var(--texte-secondaire);
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.journal-btn-secondaire:hover { border-color: #fc4c02; color: var(--texte); }
+.journal-confirmation-ok { color: #2ecc71; }
+.journal-strava-texte {
+    text-align: left;
+    white-space: pre-wrap;
+    user-select: all;
+    -webkit-user-select: all;
+    font-size: 0.8rem;
+    margin-top: 0.6rem;
+    padding: 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    max-height: 40vh;
+    overflow: auto;
+}
 
 .journal-confirmation { color: var(--legend); font-size: 0.85rem; }
 

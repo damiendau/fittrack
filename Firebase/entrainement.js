@@ -732,6 +732,7 @@ function rendreJournal() {
     html += `
         <div class="journal-actions">
             <button type="button" id="btn-journal-sauver">${t("journal.sauver")}</button>
+            <button type="button" id="btn-journal-strava" class="journal-btn-secondaire">${t("journal.copierStrava")}</button>
             <span id="journal-confirmation" class="journal-confirmation">${brouillon.modifie ? t("journal.nonEnregistre") : ""}</span>
         </div>
         <div class="journal-plan-actions">
@@ -742,6 +743,86 @@ function rendreJournal() {
     `;
 
     return html;
+}
+
+// --- Description Strava (copier-coller) ---
+// Toujours en ANGLAIS, quelle que soit la langue de l'app. Une ligne par
+// exo rempli, dans l'ordre de la séance, séparées par une ligne vide :
+//   Barbell bench press: 60kg x 8, 62.5kg x 8, 65kg x 6
+// Pas de synchro automatique : l'API Strava exige un abonnement payant
+// depuis juin 2026, donc on colle le texte à la main dans l'activité.
+function formaterPoidsStrava(poids) {
+    if (poids === 0) return "BW";   // PDC / poids du corps
+    // 12,5 → "12.5kg" ; -20 (assistance) → "-20kg"
+    return String(Math.round(poids * 100) / 100) + "kg";
+}
+
+function seriesPourStrava(val) {
+    const series = analyserSeries(val);
+    // Saisie non reconnue (ex. "3 tours de 1 min") : on recopie le texte tel quel
+    if (!series.length) return String(val).trim();
+    return series.map(function(s) {
+        const lest = /^\+/.test(s.texte) ? "+" : "";
+        return lest + formaterPoidsStrava(s.poids) + " x " + s.reps;
+    }).join(", ");
+}
+
+function descriptionStrava(lignes) {
+    return lignes
+        .filter(function(l) { return l.val && String(l.val).trim(); })
+        .map(function(l) { return nomExoCatalogue(l.id, "en") + ": " + seriesPourStrava(l.val); })
+        .join("\n\n");
+}
+
+// Presse-papiers : API moderne (https / localhost), sinon l'ancienne méthode
+function copierTexte(texte) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(texte).catch(function() { return copierTexteAncien(texte); });
+    }
+    return copierTexteAncien(texte);
+}
+function copierTexteAncien(texte) {
+    return new Promise(function(ok, ko) {
+        const zone = document.createElement("textarea");
+        zone.value = texte;
+        zone.setAttribute("readonly", "");
+        zone.style.position = "fixed";
+        zone.style.opacity = "0";
+        document.body.appendChild(zone);
+        zone.select();
+        let reussi = false;
+        try { reussi = document.execCommand("copy"); } catch (e) { reussi = false; }
+        document.body.removeChild(zone);
+        if (reussi) ok(); else ko(new Error("copie refusée"));
+    });
+}
+
+function copierDescriptionStrava() {
+    const jour = jourActif();
+    if (!jour) return;
+    const brouillon = obtenirBrouillon(jour, dateJournal());
+    const texte = descriptionStrava(brouillon.lignes);
+    if (!texte) {
+        afficherInfo(t("journal.copieVideTitre"), t("journal.copieVide"), "erreur");
+        return;
+    }
+    copierTexte(texte)
+        .then(function() {
+            const zone = document.querySelector("#journal-confirmation");
+            if (zone) {
+                zone.textContent = t("journal.copieOk");
+                zone.classList.add("journal-confirmation-ok");
+                setTimeout(function() {
+                    zone.classList.remove("journal-confirmation-ok");
+                    zone.textContent = (brouillonJournal && brouillonJournal.modifie) ? t("journal.nonEnregistre") : "";
+                }, 2500);
+            }
+        })
+        .catch(function() {
+            // Dernier recours : afficher le texte pour une copie manuelle
+            afficherInfo(t("journal.copieEchecTitre"),
+                t("journal.copieEchecTexte") + `<pre class="journal-strava-texte">${echapper(texte)}</pre>`, "erreur");
+        });
 }
 
 // --- Sauvegardes ---
@@ -943,6 +1024,7 @@ document.addEventListener("click", function(e) {
     }
 
     if (e.target.closest("#btn-journal-sauver")) { sauverSeance(); return; }
+    if (e.target.closest("#btn-journal-strava")) { copierDescriptionStrava(); return; }
     if (e.target.closest("#btn-journal-plan")) { definirPlanParDefaut(); return; }
     if (e.target.closest("#btn-journal-plan-reset")) { reinitialiserPlan(); return; }
 
