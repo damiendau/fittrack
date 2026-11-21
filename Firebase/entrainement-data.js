@@ -434,7 +434,7 @@ const PROGRAMME = [
                 nom: { fr: "Presse à cuisses (pieds hauts)", en: "Leg press (high feet)" },
                 series: "3 × 10-12", type: "poly", rang: "optionnel", cible: { fr: "Quadriceps + fessiers", en: "Quads + glutes" },
                 cle: { fr: "Ne verrouille jamais complètement les genoux en haut. Le bas du dos reste collé au dossier.", en: "Never fully lock the knees at the top. Keep the lower back flat against the pad." },
-                alts: { fr: ["Presse horizontale"], en: ["Horizontal leg press"] },
+                alts: { fr: ["Presse horizontale (cran du siège dans ⚙)"], en: ["Horizontal leg press (seat notch under ⚙)"] },
                 yt: "leg press form lower back"
             },
             {
@@ -462,20 +462,20 @@ const PROGRAMME = [
                 yt: "calf press leg press full range"
             },
             {
-                id: "crunch-poulie", altIds: [],
+                id: "crunch-poulie", altIds: ["releves-jambes-suspendu", "russian-twist", "planche-dynamique"],
                 nom: { fr: "Crunch à la poulie haute", en: "Cable crunch" },
                 series: "3 × 10-12", type: "iso", rang: "essentiel", cible: { fr: "Abdominaux (grand droit)", en: "Abs (rectus abdominis)" },
                 cle: { fr: "Le mouvement est un ENROULEMENT du buste, pas une flexion de hanche. Les hanches ne bougent pas. Charge progressivement : les abdos se construisent comme n'importe quel muscle.", en: "The movement is a spinal CURL, not a hip flexion. Hips stay still. Add load progressively: abs are built like any other muscle." },
-                alts: { fr: [], en: [] },
+                alts: { fr: ["Relevés de jambes suspendu", "Russian twist", "Planche dynamique"], en: ["Hanging leg raise", "Russian twist", "Dynamic plank"] },
                 schema: "crunchPoulie",
                 yt: "cable crunch form spinal flexion"
             },
             {
-                id: "releves-jambes-suspendu", altIds: [],
+                id: "releves-jambes-suspendu", altIds: ["crunch-poulie", "russian-twist", "planche-dynamique"],
                 nom: { fr: "Relevés de jambes suspendu", en: "Hanging leg raise" },
                 series: "3 × 8-12", type: "iso", rang: "essentiel", cible: { fr: "Abdominaux (bas)", en: "Lower abs" },
                 cle: { fr: "Enroule le bassin en fin de mouvement, ne te contente pas de lever les jambes. Si c'est trop dur, plie les genoux.", en: "Curl the pelvis at the top, do not just lift the legs. Bend the knees if it is too hard." },
-                alts: { fr: [], en: [] },
+                alts: { fr: ["Crunch poulie haute", "Russian twist", "Planche dynamique"], en: ["Cable crunch", "Russian twist", "Dynamic plank"] },
                 schema: "releveJambes",
                 yt: "hanging leg raise pelvic tilt"
             }
@@ -572,12 +572,12 @@ const PROGRAMME = [
                 yt: "leg curl slow eccentric hamstrings"
             },
             {
-                id: "presse-pieds-hauts", altIds: [],
-                nom: { fr: "Presse à cuisses pieds hauts", en: "Leg press, high foot placement" },
-                series: "3 × 12-15", type: "poly", rang: "optionnel", cible: { fr: "Ischios + fessiers", en: "Hamstrings + glutes" },
-                cle: { fr: "Pieds hauts sur la plateforme = plus d'ischios et de fessiers, moins de quadriceps.", en: "Feet high on the platform = more hamstrings and glutes, less quads." },
-                alts: { fr: [], en: [] },
-                yt: "leg press high foot placement glutes"
+                id: "presse-horizontale", altIds: ["presse-pieds-hauts"],
+                nom: { fr: "Presse horizontale", en: "Horizontal leg press" },
+                series: "3 × 12-15", type: "poly", rang: "optionnel", cible: { fr: "Quadriceps + fessiers", en: "Quads + glutes" },
+                cle: { fr: "Note le cran du siège dans ⚙ : c'est lui qui fixe l'amplitude, garde le même d'une séance à l'autre pour comparer les charges. Ne verrouille pas les genoux en haut.", en: "Log the seat notch under ⚙: it sets the range of motion, keep it the same from one session to the next so loads stay comparable. Do not lock the knees at the top." },
+                alts: { fr: ["Presse à cuisses pieds hauts"], en: ["Leg press, high foot placement"] },
+                yt: "horizontal leg press form"
             },
             {
                 id: "mollets-assis", altIds: [],
@@ -588,20 +588,20 @@ const PROGRAMME = [
                 yt: "seated calf raise soleus"
             },
             {
-                id: "crunch-poulie", altIds: ["planche-dynamique"],
+                id: "crunch-poulie", altIds: ["releves-jambes-suspendu", "russian-twist", "planche-dynamique"],
                 nom: { fr: "Crunch à la poulie haute", en: "Cable crunch" },
                 series: "3 × 10-12", type: "iso", rang: "essentiel", cible: { fr: "Abdominaux (grand droit)", en: "Abs (rectus abdominis)" },
                 cle: { fr: "ENROULEMENT du buste, les hanches ne bougent pas. Même exercice que mercredi : la dernière perf affichée peut venir du J3.", en: "Spinal CURL, hips stay still. Same exercise as Wednesday: the last performance shown may come from day 3." },
-                alts: { fr: ["Planche dynamique"], en: ["Dynamic plank"] },
+                alts: { fr: ["Relevés de jambes suspendu", "Russian twist", "Planche dynamique"], en: ["Hanging leg raise", "Russian twist", "Dynamic plank"] },
                 schema: "crunchPoulie",
                 yt: "cable crunch form spinal flexion"
             },
             {
-                id: "russian-twist", altIds: [],
+                id: "russian-twist", altIds: ["crunch-poulie", "releves-jambes-suspendu", "planche-dynamique"],
                 nom: { fr: "Russian twist", en: "Russian twist" },
                 series: "3 × 12 / côté", type: "iso", rang: "optionnel", cible: { fr: "Obliques, gainage", en: "Obliques, core" },
                 cle: { fr: "Rotation contrôlée depuis le buste, pas juste les bras. Reste LÉGER (poids du corps ou petit disque) : charger lourd les obliques élargit la taille, l'inverse du V-taper recherché.", en: "Controlled rotation from the torso, not just the arms. Keep it LIGHT (bodyweight or a small plate): loading the obliques heavily widens the waist, the opposite of the V-taper you want." },
-                alts: { fr: [], en: [] },
+                alts: { fr: ["Crunch poulie haute", "Relevés de jambes suspendu", "Planche dynamique"], en: ["Cable crunch", "Hanging leg raise", "Dynamic plank"] },
                 yt: "russian twist proper form"
             }
         ]
@@ -633,7 +633,11 @@ const ALIAS_EXOS_JOURNAL = [
     // Ancienne « Presse à cuisses » du J3 : > 113 kg ou « incliné » = pieds hauts, le reste = presse horizontale.
     // Le premier alias qui correspond gagne : les dates explicites passent avant la règle générale.
     { de: "presse-cuisses", vers: "presse-pieds-hauts", dates: ["2026-09-23", "2026-09-30", "2026-10-14"] },
-    { de: "presse-cuisses", vers: "presse-horizontale", avant: "2026-11-16" }
+    { de: "presse-cuisses", vers: "presse-horizontale", avant: "2026-11-16" },
+    // J5 : la presse n'avait pas d'alternative jusqu'au 21/11, l'horizontale était notée dans « pieds hauts ».
+    // Même règle qu'au J3 : « incliné » ou > 113 kg = pieds hauts (18/09, 23/10), le reste = horizontale.
+    { de: "presse-pieds-hauts", vers: "presse-horizontale", jourCode: "legs-post",
+      dates: ["2026-09-11", "2026-09-25", "2026-10-02", "2026-10-09", "2026-10-16", "2026-11-20"] }
 ];
 
 // ===== CARDIO PAR PHASE =====
@@ -727,6 +731,7 @@ const REPAS = {
 // ex. « (1 dégressive finale) »).
 //   poulie : true → le journal propose le choix de la poignée et la hauteur
 //            de la poulie pour cet exercice.
+//   cran   : true → le journal propose de noter le cran (réglage du siège).
 const EXERCICES_CATALOGUE = {
     // --- Pectoraux ---
     "developpe-couche-barre":      { fr: "Développé couché barre", en: "Barbell bench press" },
@@ -798,7 +803,7 @@ const EXERCICES_CATALOGUE = {
     "squat-barre-guidee":          { fr: "Squat Smith machine", en: "Smith-machine squat" },
     "goblet-squat":                { fr: "Squat 1 haltère (goblet)", en: "One-dumbbell goblet squat" },
     "presse-cuisses":              { fr: "Presse à cuisses", en: "Leg press" },
-    "presse-horizontale":          { fr: "Presse horizontale", en: "Horizontal leg press" },
+    "presse-horizontale":          { fr: "Presse horizontale", en: "Horizontal leg press", cran: true },
     "presse-pieds-hauts":          { fr: "Presse pieds hauts", en: "Leg press, high feet" },
     "hack-squat-pieds-hauts":      { fr: "Hack squat pieds hauts", en: "High-foot hack squat" },
     "fentes-marchees":             { fr: "Fentes marchées", en: "Walking lunges" },

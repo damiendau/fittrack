@@ -207,6 +207,7 @@ function rendreRepas() {
 //   prise   : "pronation" | "supination" | "neutre"        (facultatif)
 //   grip    : id dans GRIPS — exos à la poulie uniquement  (facultatif)
 //   hauteur : cran de la poulie, texte libre               (facultatif)
+//   cran    : cran du siège (presse horizontale…), texte   (facultatif)
 //
 // L'historique (dernière perf, PB) est indexé par `id` de mouvement, tous
 // jours confondus : un exo sauté la semaine dernière retrouve quand même sa
@@ -252,6 +253,7 @@ function migrerSeance(s) {
 // Historique rattaché à un autre id (voir ALIAS_EXOS_JOURNAL). Idempotent.
 function appliquerAlias(s) {
     ALIAS_EXOS_JOURNAL.forEach(function(a) {
+        if (a.jourCode && s.jourCode !== a.jourCode) return;
         const concernee = a.dates ? a.dates.indexOf(s.date) !== -1 : s.date < a.avant;
         if (!concernee) return;
         s.lignes.forEach(function(l) {
@@ -312,6 +314,10 @@ function estPoulie(id) {
     const info = infoExo(id);
     return !!(info && info.poulie);
 }
+function aCran(id) {
+    const info = infoExo(id);
+    return !!(info && info.cran);
+}
 function nomExoCatalogue(id, lg) {
     const info = infoExo(id);
     return info ? info[lg] : id;
@@ -350,6 +356,7 @@ function resumeOptions(ligne, avecIcone) {
         }
         if (ligne.hauteur) morceaux.push(t("journal.hauteurCourt") + echapper(ligne.hauteur));
     }
+    if (aCran(ligne.id) && ligne.cran) morceaux.push(t("journal.cranCourt") + echapper(ligne.cran));
     return morceaux.join(" · ");
 }
 
@@ -468,12 +475,13 @@ function planDuJour(jour) {
     return plan;
 }
 
-// Reprend prise / poignée / hauteur de la dernière fois sur cet exo
+// Reprend prise / poignée / hauteur / cran de la dernière fois sur cet exo
 function preremplirOptions(ligne, salle, date) {
     const prec = dernierePerf(ligne.id, salle, date);
     ligne.prise = (prec && prec.ligne.prise) || null;
     ligne.grip = (prec && prec.ligne.grip) || null;
     ligne.hauteur = (prec && prec.ligne.hauteur) || null;
+    ligne.cran = (prec && prec.ligne.cran) || null;
     return ligne;
 }
 
@@ -508,6 +516,7 @@ function copierLigne(l) {
         prise: l.prise || null,
         grip: l.grip || null,
         hauteur: l.hauteur || null,
+        cran: l.cran || null,
         optsManuelles: !!l.optsManuelles
     };
 }
@@ -649,6 +658,14 @@ function rendreLigneJournal(ligne, jour, lg, salle, date) {
                 <span class="journal-opt-label">${t("journal.hauteur")}</span>
                 <input type="text" inputmode="numeric" class="journal-hauteur" data-slot="${slot}"
                        value="${echapper(ligne.hauteur || "")}" placeholder="${t("journal.hauteurPlaceholder")}" maxlength="10">
+            </label>`;
+        }
+        if (aCran(ligne.id)) {
+            panneau += `
+            <label class="journal-opt-groupe journal-opt-hauteur">
+                <span class="journal-opt-label">${t("journal.cran")}</span>
+                <input type="text" inputmode="numeric" class="journal-cran" data-slot="${slot}"
+                       value="${echapper(ligne.cran || "")}" placeholder="${t("journal.cranPlaceholder")}" maxlength="10">
             </label>`;
         }
         panneau += `</div>`;
@@ -927,6 +944,7 @@ function sauverSeance() {
             if (l.grip) o.grip = l.grip;
             if (l.hauteur && String(l.hauteur).trim()) o.hauteur = String(l.hauteur).trim();
         }
+        if (aCran(l.id) && l.cran && String(l.cran).trim()) o.cran = String(l.cran).trim();
         return o;
     });
     const nbRemplis = lignes.filter(function(l) { return l.val.length > 0; }).length;
@@ -1157,10 +1175,10 @@ document.addEventListener("input", function(e) {
         return;
     }
 
-    if (cible.classList.contains("journal-hauteur")) {
+    if (cible.classList.contains("journal-hauteur") || cible.classList.contains("journal-cran")) {
         const ligne = ligneDuBrouillon(cible.getAttribute("data-slot"));
         if (!ligne) return;
-        ligne.hauteur = cible.value.trim() || null;
+        ligne[cible.classList.contains("journal-cran") ? "cran" : "hauteur"] = cible.value.trim() || null;
         ligne.optsManuelles = true;
         marquerModifie();
     }
@@ -1186,8 +1204,8 @@ document.addEventListener("change", function(e) {
         return;
     }
 
-    // Hauteur de poulie validée → rafraîchir le résumé du bouton d'options
-    if (e.target && e.target.classList && e.target.classList.contains("journal-hauteur")) {
+    // Hauteur de poulie / cran validé → rafraîchir le résumé du bouton d'options
+    if (e.target && e.target.classList && (e.target.classList.contains("journal-hauteur") || e.target.classList.contains("journal-cran"))) {
         rafraichirEntrainement();
     }
 });
