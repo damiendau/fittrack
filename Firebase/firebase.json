@@ -9,6 +9,20 @@
       "_LISEZMOI.txt",
       "*.js.txt",
       "suivi-tableau.txt"
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/favicon.ico",
+        "headers": [{ "key": "Cache-Control", "value": "max-age=86400" }]
+      }
     ]
   }
 }
