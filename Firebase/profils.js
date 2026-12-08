@@ -329,6 +329,9 @@ function chargerProfil(nom) {
     // À faire EN DERNIER : les graphiques doivent avoir été construits une
     // première fois avant qu'on masque leur conteneur.
     if (typeof initialiserVues === "function") initialiserVues();
+
+    // Repas envoyés depuis Claude (connecteur) : intégration en arrière-plan
+    if (typeof rafraichirRepas === "function") rafraichirRepas();
 }
 
 // ===== MODAL DE CONFIRMATION =====

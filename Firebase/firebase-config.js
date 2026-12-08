@@ -122,4 +122,77 @@ if (typeof MODE_LOCAL !== "undefined" && MODE_LOCAL) {
         }
         await batch.commit();
     };
+
+
+    // ===== 4. REPAS ENVOYÉS PAR LE CONNECTEUR CLAUDE =====
+    //
+    // Le connecteur MCP (dossier connecteur-mcp/) n'écrit JAMAIS dans le
+    // document du profil : l'app le réécrit en entier à chaque sauvegarde et
+    // effacerait ses ajouts. Il dépose les repas dans une "boîte" à part :
+    //   users/{uid}/profils/{nom}/repasEnAttente/{date}
+    //     → { date, repas: [ { id, libelle, kcal, prot, lip, gluc, source, ajouteLe } ] }
+    // L'app les intègre ensuite au suivi (voir repas.js).
+
+    function refProfil(nom) {
+        return db.collection("users").doc(auth.currentUser.uid)
+            .collection("profils").doc(nom);
+    }
+
+    // { "2026-12-07": [repas…], … } — uniquement les boîtes non vides
+    window.lireRepasEnAttenteFirestore = async function(nom) {
+        if (!auth.currentUser) return {};
+        const snapshot = await refProfil(nom).collection("repasEnAttente").get();
+        const resultat = {};
+        snapshot.forEach(function(doc) {
+            const repas = doc.data().repas;
+            if (Array.isArray(repas) && repas.length) resultat[doc.id] = repas;
+        });
+        return resultat;
+    };
+
+    // Intègre les boîtes des `dates` dans le suivi, en TRANSACTION : le profil
+    // et les boîtes sont relus côté serveur, donc rien n'est écrasé même si
+    // le connecteur ajoute un repas au même moment. `fusionner` est la
+    // fonction pure de repas.js. Renvoie son résultat ({ suivi, restes, modifie }).
+    window.integrerRepasFirestore = async function(nom, dates, fusionner) {
+        if (!auth.currentUser) return { modifie: false };
+        const ref = refProfil(nom);
+        const refsBoites = dates.map(function(d) { return ref.collection("repasEnAttente").doc(d); });
+
+        return db.runTransaction(async function(tx) {
+            // Toutes les lectures d'abord (règle des transactions Firestore)
+            const snapProfil = await tx.get(ref);
+            const boites = [];
+            for (const r of refsBoites) {
+                const s = await tx.get(r);
+                boites.push({ date: s.id, repas: s.exists ? (s.data().repas || []) : [] });
+            }
+
+            const suivi = (snapProfil.exists && Array.isArray(snapProfil.data().suivi))
+                ? snapProfil.data().suivi : [];
+            const res = fusionner(suivi, boites);
+            if (!res.modifie) return res;
+
+            tx.update(ref, { suivi: res.suivi });
+            refsBoites.forEach(function(r, i) {
+                const reste = res.restes[boites[i].date];
+                if (reste && reste.length) tx.update(r, { repas: reste });
+                else tx.delete(r);
+            });
+            return res;
+        });
+    };
+
+    // Retire un repas encore en attente (jour sans pesée)
+    window.retirerRepasEnAttenteFirestore = async function(nom, date, id) {
+        if (!auth.currentUser) return;
+        const r = refProfil(nom).collection("repasEnAttente").doc(date);
+        await db.runTransaction(async function(tx) {
+            const s = await tx.get(r);
+            if (!s.exists) return;
+            const reste = (s.data().repas || []).filter(function(x) { return x.id !== id; });
+            if (reste.length) tx.update(r, { repas: reste });
+            else tx.delete(r);
+        });
+    };
 }

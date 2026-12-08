@@ -111,6 +111,11 @@ function installerBackendLocal() {
         return ecrireStockageLocal(profils);
     };
 
+    // Le connecteur Claude écrit dans Firestore : rien à recevoir en mode local.
+    window.lireRepasEnAttenteFirestore = async function() { return {}; };
+    window.integrerRepasFirestore = async function() { return { modifie: false }; };
+    window.retirerRepasEnAttenteFirestore = async function() {};
+
     console.info("[FitTrack] Mode LOCAL actif — données dans le localStorage, pas dans Firestore.");
 }
 

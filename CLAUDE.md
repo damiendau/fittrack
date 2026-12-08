@@ -35,11 +35,17 @@ Live at https://fittrack-001.web.app (Firebase project `fittrack-001`).
 | `suivi-tableau.js` | Daily tracking table + dashboard, `kcalObjectifPourEntree`. |
 | `graphiques-charts.js` | Charts (daily / monthly). |
 | `entrainement-data.js` / `entrainement.js` | Training programme data (`PROGRAMME`, `CARDIO`, exercise schematics) and training log. |
+| `repas.js` | Meals sent from Claude: merges the Firestore inbox `profils/{nom}/repasEnAttente/{date}` into `suivi` (transaction), entry `repas[]` + day macros card / 🍽 detail. |
 | `aliments.js` / `aliments-panneau.js` | Food database (large, ~390 KB — don't read it whole) and search panel. |
 | `vues.js`, `nav-scroll.js`, `theme.js`, `init.js` | Views/navigation, theme, bootstrap. |
 | `*.css` | Split by area (`base`, `ecrans`, `formulaires`, `suivi-tableau`, `entrainement`, `responsive`…). |
 | `*.txt` | Old text copies of some files — **not the source**, ignore unless I ask. |
 | `_backup-2026-08-18/` | Snapshot before the goal-history refactor; excluded from hosting. |
+
+## MCP connector (`connecteur-mcp/`, repo root)
+- Cloudflare Worker exposing FitTrack to Claude (claude.ai custom connector "FitTrack"): `lire_jour`, `lire_periode`, `ajouter_repas`, `supprimer_repas_en_attente`. See its README.
+- Google sign-in limited to one email → Firebase session → Firestore REST as the user (rules apply). It never writes the profile doc, only the `repasEnAttente` inbox.
+- Used by the private artifact "Plan repas FitTrack" (claude.ai) for its add buttons and /macros chat.
 
 ## Data model rules
 - **Goals are a dated history**, `donneesProfil.objectifsHistorique`, sorted by `debut`. The goal for a

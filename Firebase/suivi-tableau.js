@@ -167,10 +167,22 @@ function rafraichirTableau() {
     // systématiquement, y compris quand le mois courant est vide.
     rafraichirTableauDeBord();
 
-    const entreesDuMois = entresSuivi.filter(function(e) {
-        const d = new Date(e.date);
+    const duMois = function(date) {
+        const d = new Date(date);
         return d.getMonth() === moisAffiche && d.getFullYear() === anneeAffichee;
-    });
+    };
+    const entreesDuMois = entresSuivi.filter(function(e) { return duMois(e.date); });
+
+    // Jours sans pesée mais avec des repas envoyés depuis Claude : ils
+    // apparaissent quand même (ligne "en attente"), sinon on croirait
+    // que l'envoi n'a rien donné.
+    if (typeof repasEnAttente !== "undefined") {
+        Object.keys(repasEnAttente).forEach(function(date) {
+            if (!duMois(date) || !repasEnAttente[date].length) return;
+            if (entresSuivi.some(function(e) { return e.date === date; })) return;
+            entreesDuMois.push({ date: date, enAttenteSeule: true });
+        });
+    }
 
     if (entreesDuMois.length === 0) {
         messageVide.style.display = "block";
@@ -189,6 +201,21 @@ function rafraichirTableau() {
 
     entreesDuMois.forEach(function(entree) {
             const tr = document.createElement("tr");
+
+            if (entree.enAttenteSeule) {
+                const tot = totauxDuJour(entree.date);
+                const objA = getObjectifPourDate(entree.date);
+                const kObj = objA && objA.kcal != null ? objA.kcal : null;
+                tr.classList.add("ligne-attente");
+                tr.innerHTML = `
+                    <td>${formaterDate(entree.date)} <button type="button" class="btn-repas-jour" data-date="${entree.date}" title="${t("repas.titre")}" aria-label="${t("repas.titre")}">🍽</button></td>
+                    <td colspan="9" class="ligne-attente-texte">${t("repas.ligneAttente")}</td>
+                    <td>${tot.kcal} kcal</td>
+                    <td>${kObj ? kObj + " kcal" : "-"}</td>
+                    <td>-</td>`;
+                tbody.appendChild(tr);
+                return;
+            }
 
             // Utiliser les valeurs sauvegardées avec l'entrée (figées au moment de la saisie),
             // ou les valeurs actuelles pour les anciennes entrées (rétrocompatibilité)
@@ -262,7 +289,8 @@ function rafraichirTableau() {
             const taille = (entree.tourTaille != null) ? entree.tourTaille : null;
 
             tr.innerHTML = `
-                <td>${formaterDate(entree.date)}</td>
+                <td>${formaterDate(entree.date)}${(entree.repas && entree.repas.length) || (typeof repasEnAttente !== "undefined" && repasEnAttente[entree.date])
+                    ? ` <button type="button" class="btn-repas-jour" data-date="${entree.date}" title="${t("repas.titre")}" aria-label="${t("repas.titre")}">🍽</button>` : ""}</td>
                 <td class="cellule-editable" data-champ="poids" data-date="${entree.date}">${entree.poids} kg</td>
                 <td class="col-moy7">${moy7 ? moy7.valeur.toFixed(2) + " kg" : "-"}<span class="moy7-n">${moy7 && moy7.n < 7 ? " (" + moy7.n + "j)" : ""}</span></td>
                 <td class="${classeTendance}">${tendance !== null ? (tendance > 0 ? "+" : "") + tendance.toFixed(2) : "-"}</td>
@@ -456,7 +484,9 @@ formSuivi.addEventListener("submit", function(event) {
 
     if (entreeExistante !== -1) {
         entresSuivi[entreeExistante].poids = poids;
-        entresSuivi[entreeExistante].kcal = kcal;
+        // Champ kcal vide = on garde le total existant (il peut contenir des
+        // repas envoyés depuis Claude). Pour l'effacer : édition dans le tableau.
+        if (kcal !== null) entresSuivi[entreeExistante].kcal = kcal;
         if (tourTaille !== null) entresSuivi[entreeExistante].tourTaille = tourTaille;
         // Mettre à jour les objectifs seulement s'ils n'avaient pas été enregistrés
         if (entresSuivi[entreeExistante].kcalObj == null) {
@@ -490,10 +520,12 @@ formSuivi.addEventListener("submit", function(event) {
     rafraichirTableau();
     mettreAJourGraphiques();
 
-    // Sauvegarder
+    // Sauvegarder, puis intégrer les repas qui attendaient la pesée de ce jour
     if (donneesProfil) {
         donneesProfil.suivi = entresSuivi;
-        sauvegarderProfilActuel();
+        sauvegarderProfilActuelAsync()
+            .then(function() { if (typeof rafraichirRepas === "function") rafraichirRepas(); })
+            .catch(function(err) { console.error("Erreur sauvegarde profil Firestore :", err); });
     }
 
     const dateSuivante = new Date(date);
@@ -507,6 +539,30 @@ formSuivi.addEventListener("submit", function(event) {
     document.querySelector("#suivi-kcal").value = "";
     document.querySelector("#suivi-tour-taille").value = "";
 });
+
+// Carte "aujourd'hui" : objectif seul tant que rien n'est mangé/saisi,
+// puis consommé / objectif, macros comprises si des repas ont été envoyés.
+function carteRepasDuJour(obj, auj, macros) {
+    const tot = (typeof totauxDuJour === "function") ? totauxDuJour(auj) : { kcal: 0, nbRepas: 0 };
+    if (!tot.kcal && !tot.nbRepas) {
+        return `<div class="bord-carte">
+                <h4>${t("bord.kcalJour")}</h4>
+                <p class="bord-valeur">${obj.kcal != null ? obj.kcal + " kcal" : "-"}</p>
+                <p class="bord-label">P · L · G : ${macros}</p>
+            </div>`;
+    }
+    const sur = function(v, c) { return c ? v + "/" + c : String(v); };
+    return `<div class="bord-carte bord-carte-repas" role="button" tabindex="0" data-date="${auj}">
+            <h4>${t("bord.mangeAujourdhui")}</h4>
+            <p class="bord-valeur">${tot.kcal}<span class="bord-sur"> / ${obj.kcal != null ? obj.kcal : "-"} kcal</span></p>
+            <p class="bord-label">${tot.nbRepas ? `P ${sur(tot.prot, obj.prot)} · L ${sur(tot.lip, obj.lip)} · G ${sur(tot.gluc, obj.gluc)}` : "P · L · G : " + macros}</p>
+            ${tot.nbRepas ? `<div class="bord-barres">${["prot", "lip", "gluc"].map(function(k) {
+                const pct = obj[k] ? Math.min(100, Math.round(tot[k] / obj[k] * 100)) : 0;
+                return `<div class="repas-barre"><i class="repas-barre-${k}${obj[k] && tot[k] > obj[k] ? " repas-barre-depasse" : ""}" style="width:${pct}%"></i></div>`;
+            }).join("")}</div>` : ""}
+            <p class="bord-label bord-lien">${tot.nbRepas ? tot.nbRepas + " " + t(tot.nbRepas > 1 ? "repas.nbPluriel" : "repas.nbSingulier") + " ›" : ""}</p>
+        </div>`;
+}
 
 // ===== TABLEAU DE BORD (au-dessus du tableau) =====
 //
@@ -606,11 +662,7 @@ function rafraichirTableauDeBord() {
                 <p class="bord-label ${classeVerdict}">${ecart !== null ? (ecart > 0 ? "+" : "") + ecart.toFixed(2) + " kg · " + verdict : "-"}</p>
                 ${peseeAncienne ? `<p class="bord-label bord-info">${t("bord.selonPesee")} ${formaterDate(derniere.date)} · ${libellePhase(objPesee)}</p>` : ""}
             </div>
-            <div class="bord-carte">
-                <h4>${t("bord.kcalJour")}</h4>
-                <p class="bord-valeur">${obj.kcal != null ? obj.kcal + " kcal" : "-"}</p>
-                <p class="bord-label">P · L · G : ${macros}</p>
-            </div>
+            ${carteRepasDuJour(obj, auj, macros)}
             <div class="bord-carte">
                 <h4>${t("bord.tourTaille")}</h4>
                 <p class="bord-valeur">${derniereTaille ? derniereTaille.tourTaille + " cm" : "-"}</p>

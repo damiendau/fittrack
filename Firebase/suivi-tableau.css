@@ -443,3 +443,59 @@
 .btn-valider-kcal:hover {
     background-color: #27ae60;
     transform: translateY(-2px);
+}
+
+/* ===== REPAS (connecteur Claude) ===== */
+.bord-carte-repas { cursor: pointer; }
+.bord-carte-repas:hover, .bord-carte-repas:focus-visible { border-color: var(--accent); outline: none; }
+.bord-sur { font-size: 0.8rem; font-weight: 500; color: var(--texte-discret); }
+.bord-lien { color: var(--accent) !important; }
+
+.btn-repas-jour {
+    background: none; border: none; cursor: pointer; padding: 0 0.2rem;
+    font-size: 0.9rem; line-height: 1; vertical-align: middle;
+}
+.modal-repas { max-width: 460px; text-align: left; }
+.modal-repas .modal-info-titre { font-weight: 700; }
+.repas-total { font-size: 1.5rem; font-weight: 700; margin-bottom: 0 !important; }
+.repas-total-macros { color: var(--texte-discret) !important; font-size: 0.85rem !important; }
+.repas-barres { display: grid; gap: 0.55rem; margin: 0.6rem 0 0.4rem; }
+.repas-barre-etiquette {
+    display: flex; justify-content: space-between; font-size: 0.82rem;
+    color: var(--texte-discret); margin-bottom: 3px; font-variant-numeric: tabular-nums;
+}
+.repas-barre-etiquette strong { color: var(--texte); }
+.repas-barre { height: 8px; background: var(--bg-hover); border-radius: 99px; overflow: hidden; }
+.repas-barre i { display: block; height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+.repas-barre-kcal { background: var(--accent); }
+.repas-barre-prot { background: #6ea8ff; }
+.repas-barre-lip  { background: #f2c14e; }
+.repas-barre-gluc { background: #8fd4a8; }
+.repas-barre-depasse {
+    background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.25) 0 4px, transparent 4px 8px);
+}
+@media (prefers-reduced-motion: reduce) { .repas-barre i { transition: none; } }
+.repas-liste { list-style: none; padding: 0; margin: 0.5rem 0 1rem; max-height: 50vh; overflow-y: auto; }
+.repas-ligne {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 0.6rem; align-items: center;
+    padding: 0.55rem 0; border-bottom: 1px solid var(--bordure);
+}
+.repas-ligne strong { color: var(--texte); font-weight: 600; }
+.repas-macros-ligne { font-size: 0.78rem; color: var(--texte-discret); }
+.repas-kcal-ligne { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--texte); }
+.repas-attente {
+    font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; margin-left: 4px;
+    background: var(--bg-hover); color: var(--legend);
+}
+.repas-suppr {
+    background: none; border: 1px solid var(--bordure); color: var(--texte-discret);
+    border-radius: 6px; width: 32px; height: 32px; cursor: pointer;
+}
+.repas-suppr:hover { border-color: var(--accent); color: var(--accent); }
+.repas-note { font-size: 0.8rem !important; color: var(--texte-discret) !important; }
+.ligne-attente td { color: var(--texte-discret); font-style: italic; }
+.ligne-attente td:first-child { font-style: normal; }
+
+/* Carte "aujourd'hui" : mini-barres P/L/G */
+.bord-barres { display: grid; gap: 4px; margin-top: 0.45rem; }
+.bord-barres .repas-barre { height: 5px; }

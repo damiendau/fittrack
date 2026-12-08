@@ -1,0 +1,16 @@
+{
+  // Connecteur MCP FitTrack — voir README.md
+  "name": "fittrack-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "kv_namespaces": [
+    // créé avec : npx wrangler kv namespace create OAUTH_KV
+    { "binding": "OAUTH_KV", "id": "861461b11bc247dfa605b19c01aeb5f4" }
+  ],
+  "vars": {
+    "FIREBASE_PROJECT_ID": "fittrack-001"
+  }
+  // Secrets (jamais ici) : GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, EMAIL_AUTORISE,
+  // FIREBASE_CLE_SERVEUR (clé d'API dédiée, limitée à Identity Toolkit + Token Service)
+}
