@@ -14,6 +14,7 @@
 
 let repasEnAttente = {};          // { date: [repas…] } — jours sans entrée de suivi
 let integrationEnCours = false;
+let integrationARefaire = false; // un repas est arrivé pendant une intégration
 
 // ----- Fusion (fonction pure, utilisée DANS la transaction Firestore) -----
 // suivi : tableau d'entrées côté serveur ; boites : [{ date, repas }]
@@ -42,48 +43,44 @@ function fusionnerRepasDansSuivi(suivi, boites) {
 
 // ----- Synchronisation avec la boîte Firestore -----
 async function rafraichirRepas() {
-    if (!profilActuel || integrationEnCours) return;
+    if (!profilActuel) return;
+    if (integrationEnCours) { integrationARefaire = true; return; }
     if (typeof lireRepasEnAttenteFirestore !== "function") return;
     integrationEnCours = true;
     try {
+        // D'abord le profil : la pesée du jour a pu être saisie ailleurs
+        await actualiserProfilFirestore(profilActuel, donneesProfil);
         const boites = await lireRepasEnAttenteFirestore(profilActuel);
         const dates = Object.keys(boites);
         const aIntegrer = dates.filter(function(d) {
             return entresSuivi.some(function(e) { return e.date === d; });
         });
 
-        if (aIntegrer.length) {
-            const res = await integrerRepasFirestore(profilActuel, aIntegrer, fusionnerRepasDansSuivi);
-            if (res && res.modifie) {
-                // On ne recopie que les entrées touchées : le reste du profil
-                // local peut contenir une saisie dont la sauvegarde est en vol.
-                aIntegrer.forEach(function(d) {
-                    const serveur = res.suivi.find(function(e) { return e.date === d; });
-                    const local = entresSuivi.find(function(e) { return e.date === d; });
-                    if (serveur && local) { local.repas = serveur.repas; local.kcal = serveur.kcal; }
-                });
-            }
-        }
+        // Le résultat est recopié dans donneesProfil par integrerRepasFirestore
+        if (aIntegrer.length) await integrerRepasFirestore(profilActuel, aIntegrer, fusionnerRepasDansSuivi);
 
         repasEnAttente = {};
         dates.forEach(function(d) {
             if (aIntegrer.indexOf(d) === -1) repasEnAttente[d] = boites[d];
         });
 
-        rafraichirTableau();
+        // Ne pas redessiner sous une cellule en cours d'édition
+        if (!document.querySelector(".input-inline")) rafraichirTableau();
         mettreAJourGraphiques();
     } catch (err) {
         console.error("[FitTrack] Repas du connecteur non intégrés :", err);
     } finally {
         integrationEnCours = false;
+        if (integrationARefaire) { integrationARefaire = false; rafraichirRepas(); }
     }
 }
 
 // Revenir sur l'onglet (ex. après avoir ajouté un repas depuis Claude sur
-// le téléphone) relit la boîte.
+// le téléphone) ou retrouver le réseau relit le profil et la boîte.
 document.addEventListener("visibilitychange", function() {
     if (document.visibilityState === "visible") rafraichirRepas();
 });
+window.addEventListener("online", function() { rafraichirRepas(); });
 
 // ----- Totaux -----
 function repasDuJour(date) {

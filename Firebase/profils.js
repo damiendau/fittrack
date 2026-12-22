@@ -330,8 +330,10 @@ function chargerProfil(nom) {
     // première fois avant qu'on masque leur conteneur.
     if (typeof initialiserVues === "function") initialiserVues();
 
-    // Repas envoyés depuis Claude (connecteur) : intégration en arrière-plan
-    if (typeof rafraichirRepas === "function") rafraichirRepas();
+    // Repas envoyés depuis Claude (connecteur) : intégration en arrière-plan,
+    // puis écoute en direct de ce que les autres appareils écrivent
+    rafraichirRepas();
+    ecouterProfilFirestore(nom, rafraichirRepas, rafraichirRepas);
 }
 
 // ===== MODAL DE CONFIRMATION =====

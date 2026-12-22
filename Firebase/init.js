@@ -49,6 +49,7 @@ btnConnexionGoogle.addEventListener("click", async function() {
 // Bouton "Se déconnecter"
 btnDeconnexion.addEventListener("click", async function() {
     try {
+        arreterEcouteProfil();
         await deconnexion();
         // onAuthStateChanged se déclenchera automatiquement
         profilsCache = {};

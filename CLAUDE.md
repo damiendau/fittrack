@@ -26,6 +26,7 @@ Live at https://fittrack-001.web.app (Firebase project `fittrack-001`).
 |---|---|
 | `index.html` / `fittrack-index.html` | App shell. **Keep the two strictly identical** (historical ambiguity about which one is served; `firebase.json` serves `.`, so `index.html` is the real one). |
 | `firebase-config.js` | Firebase init, Google sign-in, Firestore read/write of profiles. |
+| `synchro.js` | Multi-device merge of profiles (pure functions) + screen refresh. Must load before `firebase-config.js`. |
 | `stockage-local.js` | Firebase-free mode (localStorage). Must load before Firebase. |
 | `profils.js` | Profile list/load/save, `sauvegarderProfilActuelAsync`, `synchroniserPoidsProfil`, `fusionnerProfil` (JSON import merge), `afficherInfo` modal. |
 | `phases.js` | Dated goal history, 7-day average, weekly trend, `getObjectifPourDate` (reads `PLAN_PHASES`). |
@@ -77,6 +78,11 @@ Live at https://fittrack-001.web.app (Firebase project `fittrack-001`).
 ## Saving
 - Saves must **await** the Firestore write and then show success/failure (`afficherInfo` green/red modal).
   Never announce success before the write resolves.
+- **Never write a profile with a plain `set()`.** `sauvegarderProfilFirestore` does a three-way merge (last known
+  server version / this device / server) in a transaction, one access at a time, so a stale tab can't erase
+  another device's data. Pure merge functions are in `synchro.js`; open tabs listen live (`ecouterProfilFirestore`).
+- A new array in the profile whose items have an identity needs its key in `CLES_FUSION` (`synchro.js`).
+- `kcal` is a total (meals + typed by hand): merge it through `recalerKcal`, never as a plain value.
 
 ## Local mode (`stockage-local.js`)
 - Activated by `?local` in the URL, by opening via `file://`, or by the "Mode local" button on the login screen.

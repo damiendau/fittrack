@@ -112,6 +112,9 @@ function installerBackendLocal() {
     };
 
     // Le connecteur Claude écrit dans Firestore : rien à recevoir en mode local.
+    window.actualiserProfilFirestore = async function() {};
+    window.ecouterProfilFirestore = function() {};
+    window.arreterEcouteProfil = function() {};
     window.lireRepasEnAttenteFirestore = async function() { return {}; };
     window.integrerRepasFirestore = async function() { return { modifie: false }; };
     window.retirerRepasEnAttenteFirestore = async function() {};
